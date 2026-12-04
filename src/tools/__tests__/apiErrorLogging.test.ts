@@ -58,7 +58,7 @@ describe("API errors are not logged", () => {
     });
     (getSandboxClient as jest.Mock).mockReturnValue({
       send: reject(),
-      testing: {
+      sandbox: {
         messages: {
           get: reject(),
           showEmailMessage: reject(),
@@ -133,7 +133,7 @@ describe("API errors are not logged", () => {
 
   it("showEmailMessage skips failed body and report fetches without writing to stderr", async () => {
     (getSandboxClient as jest.Mock).mockReturnValue({
-      testing: {
+      sandbox: {
         messages: {
           showEmailMessage: jest.fn().mockResolvedValue({ id: 1 }),
           getHtmlMessage: reject(),
