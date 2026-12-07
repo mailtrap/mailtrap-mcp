@@ -1,3 +1,26 @@
+## [0.13.2] - 2026-12-07
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Changes
+* Stop logging raw API errors to stderr by @Rabsztok in https://github.com/mailtrap/mailtrap-mcp/pull/172
+* Bump mailtrap to 6.2 and use its sandbox and domains APIs by @Rabsztok in https://github.com/mailtrap/mailtrap-mcp/pull/171
+### Dependencies
+* chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-mcp/pull/170
+* chore(deps-dev): bump the lint group with 3 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-mcp/pull/176
+* chore(deps): bump the actions group across 1 directory with 3 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-mcp/pull/173
+* chore(deps): bump the minor-and-patch group across 1 directory with 5 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-mcp/pull/174
+* chore(deps-dev): bump the jest group with 3 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-mcp/pull/175
+* chore(deps-dev): bump @modelcontextprotocol/inspector from 0.16.6 to 2.16.0 by @dependabot[bot] in https://github.com/mailtrap/mailtrap-mcp/pull/177
+* chore(deps-dev): bump typescript from 5.8.2 to 6.0.3 by @dependabot[bot] in https://github.com/mailtrap/mailtrap-mcp/pull/180
+* chore(deps): bump dotenv from 16.4.7 to 18.0.10 by @dependabot[bot] in https://github.com/mailtrap/mailtrap-mcp/pull/181
+* chore(deps): bump the minor-and-patch group with 3 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-mcp/pull/179
+* chore(deps-dev): bump the security group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-mcp/pull/182
+
+
+**Full Changelog**: https://github.com/mailtrap/mailtrap-mcp/compare/v0.13.1...v0.13.2
+
 ## [0.13.1] - 2026-11-13
 
 ## What's Changed
