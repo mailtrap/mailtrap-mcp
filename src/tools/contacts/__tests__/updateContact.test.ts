@@ -60,6 +60,72 @@ describe("updateContact", () => {
     );
   });
 
+  it("updates only the subscription topic preferences", async () => {
+    mockClient.contacts.update.mockResolvedValue({
+      data: {
+        id: "abc-1",
+        email: "alice@example.com",
+        subscription_topics: [
+          { subscription_topic_id: 7, domain_id: 435, status: "unsubscribed" },
+          { subscription_topic_id: 7, domain_id: 436, status: "subscribed" },
+        ],
+      },
+    });
+
+    const result = await updateContact({
+      contact_identifier: "abc-1",
+      subscription_topics: [
+        { subscription_topic_id: 7, domain_id: 435, status: "unsubscribed" },
+      ],
+    });
+
+    expect(mockClient.contacts.update).toHaveBeenCalledWith("abc-1", {
+      subscription_topics: [
+        { subscription_topic_id: 7, domain_id: 435, status: "unsubscribed" },
+      ],
+    });
+    expect(result.content[0].text).toContain('"domain_id": 436');
+    expect(result.isError).toBeUndefined();
+  });
+
+  it("surfaces the 422 for an account without subscription topics", async () => {
+    mockClient.contacts.update.mockRejectedValue(
+      new Error("subscription_topics: are not available for this account")
+    );
+
+    const result = await updateContact({
+      contact_identifier: "abc-1",
+      subscription_topics: [
+        { subscription_topic_id: 7, domain_id: 435, status: "subscribed" },
+      ],
+    });
+
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toBe(
+      "Failed to update contact: subscription_topics: are not available for this account"
+    );
+  });
+
+  it("surfaces the 503 message when topic preferences weren't saved", async () => {
+    mockClient.contacts.update.mockRejectedValue(
+      new Error(
+        "The contact was saved, but its subscription topic preferences were not. Send them again in an update of contact abc-1."
+      )
+    );
+
+    const result = await updateContact({
+      contact_identifier: "abc-1",
+      subscription_topics: [
+        { subscription_topic_id: 7, domain_id: 435, status: "subscribed" },
+      ],
+    });
+
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toBe(
+      "Failed to update contact: The contact was saved, but its subscription topic preferences were not. Send them again in an update of contact abc-1."
+    );
+  });
+
   it("surfaces API errors", async () => {
     mockClient.contacts.update.mockRejectedValue(new Error("not found"));
 

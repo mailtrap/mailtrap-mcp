@@ -7,9 +7,9 @@ const createWebhookSchema = {
     },
     webhook_type: {
       type: "string",
-      enum: ["email_sending", "audit_log", "inbound_receiving"],
+      enum: ["email_sending", "campaigns", "audit_log", "inbound_receiving"],
       description:
-        "Webhook category. `email_sending` for delivery/open/click/etc events, `audit_log` for account audit events, `inbound_receiving` for inbound inbox events.",
+        "Webhook category. `email_sending` for delivery/open/click/etc events of transactional or bulk emails, `campaigns` for the same events of email campaigns, `audit_log` for account audit events, `inbound_receiving` for inbound inbox events.",
     },
     active: {
       type: "boolean",
@@ -40,15 +40,16 @@ const createWebhookSchema = {
           "spam_complaint",
           "click",
           "reject",
+          "subscription_preferences_update",
         ],
       },
       description:
-        "Events to subscribe to. Applies only to `email_sending` webhooks.",
+        "Events to subscribe to. Required for `email_sending` and `campaigns` webhooks; not accepted by the other types. `subscription_preferences_update` (a contact changed their subscription topic preferences) applies only to `email_sending` webhooks on the `bulk` stream and to `campaigns` webhooks.",
     },
     domain_id: {
       type: "number",
       description:
-        "Domain ID to scope this webhook to. Applies only to `email_sending` webhooks.",
+        "Domain ID to scope this webhook to. Applies only to `email_sending` and `campaigns` webhooks.",
     },
     inbound_inbox_id: {
       type: "number",

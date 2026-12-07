@@ -32,10 +32,11 @@ const updateWebhookSchema = {
           "spam_complaint",
           "click",
           "reject",
+          "subscription_preferences_update",
         ],
       },
       description:
-        "Events to subscribe to. Applies only to `email_sending` webhooks.",
+        "Events to subscribe to. Required for `email_sending` and `campaigns` webhooks; not accepted by the other types. `subscription_preferences_update` (a contact changed their subscription topic preferences) applies only to `email_sending` webhooks on the `bulk` stream and to `campaigns` webhooks.",
     },
     inbound_inbox_id: {
       type: "number",

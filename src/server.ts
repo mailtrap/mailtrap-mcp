@@ -222,6 +222,12 @@ import {
   getEmailCampaignStats,
   getEmailCampaignStatsSchema,
 } from "./tools/emailCampaigns";
+import {
+  listSubscriptionTopics,
+  listSubscriptionTopicsSchema,
+  getSubscriptionTopic,
+  getSubscriptionTopicSchema,
+} from "./tools/subscriptionTopics";
 import { listAccounts, listAccountsSchema } from "./tools/accounts";
 import { getBillingUsage, getBillingUsageSchema } from "./tools/billing";
 import {
@@ -816,7 +822,7 @@ const tools = [
   {
     name: "list-suppressions",
     description:
-      "List or search suppressions. Optionally filter by email. Returns up to 1000 suppressions per call.",
+      "List or search suppressions. Optionally filter by email, and with `include_topic_unsubscriptions` also list contacts who unsubscribed from a subscription topic. Returns up to 1000 suppressions per call.",
     inputSchema: listSuppressionsSchema,
     handler: listSuppressions,
     annotations: {
@@ -894,7 +900,7 @@ const tools = [
   {
     name: "create-webhook",
     description:
-      "Create a webhook. `webhook_type` may be `email_sending`, `audit_log`, or `inbound_receiving`; for `inbound_receiving`, `inbound_inbox_id` is optional (scopes the webhook to one inbox — omit to apply to all inboxes). The response includes a `signing_secret` for verifying webhook payload signatures — this secret is returned only on creation, so store it now.",
+      "Create a webhook. `webhook_type` may be `email_sending`, `campaigns`, `audit_log`, or `inbound_receiving`; `email_sending` and `campaigns` need `event_types`; for `inbound_receiving`, `inbound_inbox_id` is optional (scopes the webhook to one inbox — omit to apply to all inboxes). The response includes a `signing_secret` for verifying webhook payload signatures — this secret is returned only on creation, so store it now.",
     inputSchema: createWebhookSchema,
     handler: createWebhook,
     annotations: {
@@ -924,7 +930,7 @@ const tools = [
   {
     name: "get-contact",
     description:
-      "Get a contact by ID or email address. Returns the full contact record including list memberships, status, and custom fields.",
+      "Get a contact by ID or email address. Returns the full contact record including list memberships, status, custom fields, and `subscription_topics` (its topic preferences per domain; absent without Subscription Topics on the account, `null` when they couldn't be read).",
     inputSchema: getContactSchema,
     handler: getContact,
     annotations: {
@@ -934,7 +940,7 @@ const tools = [
   {
     name: "create-contact",
     description:
-      "Create a new contact. Requires `email`; optionally accepts custom `fields`, `list_ids` to subscribe to, and `unsubscribed` to start in unsubscribed status.",
+      "Create a new contact. Requires `email`; optionally accepts custom `fields`, `list_ids` to subscribe to, `unsubscribed` to start in unsubscribed status, and `subscription_topics` preferences. A 503 means the contact was saved but its topic preferences were not: send them again with update-contact.",
     inputSchema: createContactSchema,
     handler: createContact,
     annotations: {
@@ -944,7 +950,7 @@ const tools = [
   {
     name: "update-contact",
     description:
-      "Update a contact (identified by ID or email). `list_ids` replaces the membership set; `list_ids_included`/`list_ids_excluded` add/remove without disturbing the rest.",
+      "Update a contact (identified by ID or email). `list_ids` replaces the membership set; `list_ids_included`/`list_ids_excluded` add/remove without disturbing the rest. `subscription_topics` sets the given topic and domain pairs and keeps the others. A 503 means the contact was saved but its topic preferences were not: send them again.",
     inputSchema: updateContactSchema,
     handler: updateContact,
     annotations: {
@@ -1209,6 +1215,26 @@ const tools = [
       "Get aggregated performance statistics for an email campaign; optionally narrow the window with `start_date`/`end_date` (`YYYY-MM-DD`).",
     inputSchema: getEmailCampaignStatsSchema,
     handler: getEmailCampaignStats,
+    annotations: {
+      readOnlyHint: true,
+    },
+  },
+  {
+    name: "list-subscription-topics",
+    description:
+      "List the account's subscription topics, with page-token pagination (`token`, `per_page`). Deleted topics are left out. A topic with `domain_id: null` covers every domain. Needs Subscription Topics on the account (a 403 otherwise).",
+    inputSchema: listSubscriptionTopicsSchema,
+    handler: listSubscriptionTopics,
+    annotations: {
+      readOnlyHint: true,
+    },
+  },
+  {
+    name: "get-subscription-topic",
+    description:
+      "Get a subscription topic by ID. A deleted topic is returned too, with `deleted_at` set. A topic with `domain_id: null` covers every domain. Needs Subscription Topics on the account (a 403 otherwise).",
+    inputSchema: getSubscriptionTopicSchema,
+    handler: getSubscriptionTopic,
     annotations: {
       readOnlyHint: true,
     },

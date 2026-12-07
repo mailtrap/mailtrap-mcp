@@ -88,6 +88,33 @@ describe("updateWebhook", () => {
     });
   });
 
+  it("forwards subscription_preferences_update in event_types", async () => {
+    mockClient.webhooks.update.mockResolvedValue({
+      data: {
+        id: 42,
+        url: "https://example.com/hook",
+        active: true,
+        webhook_type: "email_sending",
+        payload_format: "json",
+        sending_stream: "bulk",
+        event_types: ["delivery", "subscription_preferences_update"],
+      },
+    });
+
+    const result = await updateWebhook({
+      webhook_id: 42,
+      event_types: ["delivery", "subscription_preferences_update"],
+    });
+
+    expect(mockClient.webhooks.update).toHaveBeenCalledWith(42, {
+      event_types: ["delivery", "subscription_preferences_update"],
+    });
+    expect(result.content[0].text).toContain(
+      '"subscription_preferences_update"'
+    );
+    expect(result.isError).toBeUndefined();
+  });
+
   it("surfaces API errors", async () => {
     mockClient.webhooks.update.mockRejectedValue(
       new Error("validation failed")

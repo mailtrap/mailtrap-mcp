@@ -51,6 +51,11 @@ export function formatEventDetailLines(
     case "unsubscribe":
       add("Client IP", details.web_ip_address);
       break;
+    case "topic_unsubscribe":
+    case "topic_resubscribe":
+      add("Client IP", details.web_ip_address);
+      add("Subscription topic ID", details.subscription_topic_id);
+      break;
     case "reject":
     case "suspension":
       add("Reject reason", details.reject_reason);

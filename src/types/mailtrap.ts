@@ -367,7 +367,14 @@ export type SuppressionType =
   | "hard bounce"
   | "spam complaint"
   | "unsubscription"
-  | "manual import";
+  | "manual import"
+  | "topic unsubscription";
+
+/** `topic unsubscription` rows are listed only; they can't be created. */
+export type CreateSuppressionType = Exclude<
+  SuppressionType,
+  "topic unsubscription"
+>;
 
 export type SuppressionStream = "transactional" | "bulk" | "any";
 
@@ -394,17 +401,20 @@ export interface Suppression {
   message_recipient_mx_name: string | null;
   message_sender_email: string | null;
   message_subject: string | null;
+  /** The unsubscribed topic of a `topic unsubscription`, otherwise `null`. */
+  subscription_topic_id?: number | null;
 }
 
 export interface ListSuppressionsRequest {
   email?: string;
+  include_topic_unsubscriptions?: boolean;
 }
 
 export interface CreateSuppressionRequest {
   email: string;
   domain_id: number;
   sending_stream: CreateSuppressionStream;
-  type?: SuppressionType;
+  type?: CreateSuppressionType;
 }
 
 export interface DeleteSuppressionRequest {
@@ -413,7 +423,11 @@ export interface DeleteSuppressionRequest {
 
 // --- Webhook types ---
 
-export type WebhookType = "email_sending" | "audit_log" | "inbound_receiving";
+export type WebhookType =
+  | "email_sending"
+  | "campaigns"
+  | "audit_log"
+  | "inbound_receiving";
 
 export type WebhookPayloadFormat = "json" | "jsonlines";
 
@@ -428,7 +442,8 @@ export type WebhookEventType =
   | "open"
   | "spam_complaint"
   | "click"
-  | "reject";
+  | "reject"
+  | "subscription_preferences_update";
 
 export interface Webhook {
   id: number;
@@ -481,6 +496,15 @@ export type ContactFields = Record<string, ContactFieldValue>;
 
 export type ContactStatus = "subscribed" | "unsubscribed";
 
+export type SubscriptionTopicStatus = "subscribed" | "unsubscribed";
+
+/** A contact's status for one subscription topic on one domain. */
+export interface ContactSubscriptionTopic {
+  subscription_topic_id: number;
+  domain_id: number;
+  status: SubscriptionTopicStatus;
+}
+
 export interface Contact {
   id: string;
   email: string;
@@ -489,6 +513,11 @@ export interface Contact {
   list_ids: number[];
   status: ContactStatus;
   fields: ContactFields;
+  /**
+   * Absent while the account has no subscription topics; `null` when they
+   * couldn't be read.
+   */
+  subscription_topics?: ContactSubscriptionTopic[] | null;
 }
 
 export interface GetContactRequest {
@@ -504,6 +533,7 @@ export interface CreateContactRequest {
   fields?: ContactFields;
   list_ids?: number[];
   unsubscribed?: boolean;
+  subscription_topics?: ContactSubscriptionTopic[];
 }
 
 export interface UpdateContactRequest {
@@ -514,6 +544,7 @@ export interface UpdateContactRequest {
   list_ids_included?: number[];
   list_ids_excluded?: number[];
   unsubscribed?: boolean;
+  subscription_topics?: ContactSubscriptionTopic[];
 }
 
 export type ContactEventParamValue = string | number | boolean | null;
@@ -602,6 +633,7 @@ export interface ContactImportItem {
   fields?: Record<string, ContactImportFieldValue>;
   list_ids_included?: number[];
   list_ids_excluded?: number[];
+  subscription_topics?: ContactSubscriptionTopic[];
 }
 
 export interface CreateContactImportRequest {
@@ -731,6 +763,7 @@ export interface EmailCampaign {
   delivery_mode?: EmailCampaignDeliveryMode;
   delivery_options?: EmailCampaignDeliveryOptions;
   template?: EmailCampaignTemplate;
+  subscription_topic_id?: number | null;
 }
 
 export interface EmailCampaignListResponse {
@@ -771,6 +804,7 @@ export interface CreateEmailCampaignRequest {
   delivery_options?: EmailCampaignDeliveryOptions;
   contact_list_ids?: number[];
   contact_segment_ids?: number[];
+  subscription_topic_id?: number;
 }
 
 export interface UpdateEmailCampaignParams {
@@ -784,6 +818,7 @@ export interface UpdateEmailCampaignParams {
   delivery_options?: EmailCampaignDeliveryOptions;
   contact_list_ids?: number[];
   contact_segment_ids?: number[];
+  subscription_topic_id?: number;
 }
 
 export interface UpdateEmailCampaignRequest extends UpdateEmailCampaignParams {
@@ -823,6 +858,29 @@ export interface GetEmailCampaignStatsRequest {
   email_campaign_id: number;
   start_date?: string;
   end_date?: string;
+}
+
+// --- Subscription topic types ---
+
+export interface SubscriptionTopic {
+  id: number;
+  name: string;
+  description: string | null;
+  /** The domain the topic is limited to; `null` when it covers every domain. */
+  domain_id: number | null;
+  /** Set on a deleted topic, which only get-subscription-topic returns. */
+  deleted_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SubscriptionTopicListResponse {
+  data: SubscriptionTopic[];
+  pagination?: Pagination;
+}
+
+export interface GetSubscriptionTopicRequest {
+  subscription_topic_id: number;
 }
 
 // --- General / account-admin types ---

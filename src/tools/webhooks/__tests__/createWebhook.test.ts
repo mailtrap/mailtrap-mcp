@@ -106,6 +106,37 @@ describe("createWebhook", () => {
     expect(result.isError).toBeUndefined();
   });
 
+  it("creates a campaigns webhook with subscription_preferences_update", async () => {
+    mockClient.webhooks.create.mockResolvedValue({
+      data: {
+        id: 45,
+        url: "https://example.com/campaigns",
+        active: true,
+        webhook_type: "campaigns",
+        payload_format: "json",
+        event_types: ["open", "subscription_preferences_update"],
+        signing_secret: "whsec_campaigns",
+      },
+    });
+
+    const result = await createWebhook({
+      url: "https://example.com/campaigns",
+      webhook_type: "campaigns",
+      event_types: ["open", "subscription_preferences_update"],
+    });
+
+    expect(mockClient.webhooks.create).toHaveBeenCalledWith({
+      url: "https://example.com/campaigns",
+      webhook_type: "campaigns",
+      event_types: ["open", "subscription_preferences_update"],
+    });
+    expect(result.content[0].text).toContain('"webhook_type": "campaigns"');
+    expect(result.content[0].text).toContain(
+      '"subscription_preferences_update"'
+    );
+    expect(result.isError).toBeUndefined();
+  });
+
   it("surfaces API errors", async () => {
     mockClient.webhooks.create.mockRejectedValue(new Error("url is invalid"));
 

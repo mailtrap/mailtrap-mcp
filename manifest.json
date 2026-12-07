@@ -411,6 +411,14 @@
       "description": "Get the performance statistics of an email campaign, optionally for a date range."
     },
     {
+      "name": "list-subscription-topics",
+      "description": "List the account's subscription topics, with pagination."
+    },
+    {
+      "name": "get-subscription-topic",
+      "description": "Get a subscription topic by ID."
+    },
+    {
       "name": "list-accounts",
       "description": "List the Mailtrap accounts the API token can access, with their access levels."
     },
@@ -461,6 +469,10 @@
     {
       "name": "create-sub-account",
       "description": "Create a new sub-account under the organization."
+    },
+    {
+      "name": "delete-sub-account",
+      "description": "Permanently delete a sub-account by ID."
     },
     {
       "name": "list-inbound-folders",

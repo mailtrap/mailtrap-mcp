@@ -61,6 +61,34 @@ describe("updateEmailCampaign", () => {
     expect(result.isError).toBeUndefined();
   });
 
+  it("updates only the subscription topic", async () => {
+    mockClient.emailCampaigns.update.mockResolvedValue({
+      data: { id: 4567, name: "Spring Sale", subscription_topic_id: 8 },
+    });
+
+    const result = await updateEmailCampaign({
+      email_campaign_id: 4567,
+      subscription_topic_id: 8,
+    });
+
+    expect(mockClient.emailCampaigns.update).toHaveBeenCalledWith(4567, {
+      subscription_topic_id: 8,
+    });
+    expect(result.content[0].text).toContain('"subscription_topic_id": 8');
+    expect(result.isError).toBeUndefined();
+  });
+
+  it("rejects a null subscription_topic_id, since a topic can't be removed", async () => {
+    const result = await updateEmailCampaign({
+      email_campaign_id: 4567,
+      subscription_topic_id: null,
+    });
+
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain("subscription_topic_id");
+    expect(mockClient.emailCampaigns.update).not.toHaveBeenCalled();
+  });
+
   it("rejects invalid input", async () => {
     const result = await updateEmailCampaign({ name: "Missing ID" });
 

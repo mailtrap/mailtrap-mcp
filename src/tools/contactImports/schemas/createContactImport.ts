@@ -1,10 +1,12 @@
+import contactSubscriptionTopicsParamSchema from "../../schemas/contactSubscriptionTopics";
+
 const createContactImportSchema = {
   type: "object",
   properties: {
     contacts: {
       type: "array",
       description:
-        "Contacts to import. Each entry needs at least an `email`; optionally include custom `fields`, `list_ids_included`, and `list_ids_excluded`.",
+        "Contacts to import. Each entry needs at least an `email`; optionally include custom `fields`, `list_ids_included`, `list_ids_excluded`, and `subscription_topics`.",
       items: {
         type: "object",
         properties: {
@@ -30,6 +32,7 @@ const createContactImportSchema = {
             items: { type: "number" },
             description: "Contact list IDs to remove this contact from.",
           },
+          subscription_topics: contactSubscriptionTopicsParamSchema,
         },
         required: ["email"],
         additionalProperties: false,

@@ -59,6 +59,51 @@ describe("listSuppressions", () => {
     });
   });
 
+  it("passes include_topic_unsubscriptions through to the SDK", async () => {
+    mockClient.suppressions.getList.mockResolvedValue([]);
+
+    await listSuppressions({ include_topic_unsubscriptions: true });
+
+    expect(mockClient.suppressions.getList).toHaveBeenCalledWith({
+      include_topic_unsubscriptions: true,
+    });
+  });
+
+  it("doesn't send include_topic_unsubscriptions when it is false", async () => {
+    mockClient.suppressions.getList.mockResolvedValue([]);
+
+    await listSuppressions({
+      email: "alice@example.com",
+      include_topic_unsubscriptions: false,
+    });
+
+    expect(mockClient.suppressions.getList).toHaveBeenCalledWith({
+      email: "alice@example.com",
+    });
+  });
+
+  it("renders the topic and domain of a topic unsubscription", async () => {
+    mockClient.suppressions.getList.mockResolvedValue([
+      {
+        id: "ghi-3",
+        email: "carol@example.com",
+        type: "topic unsubscription",
+        sending_stream: "bulk",
+        domain_name: "example.com",
+        subscription_topic_id: 7,
+        created_at: "2026-05-19T12:00:00Z",
+      },
+    ]);
+
+    const result = await listSuppressions({
+      include_topic_unsubscriptions: true,
+    });
+
+    expect(result.content[0].text).toContain(
+      "carol@example.com (ID: ghi-3, type: topic unsubscription, stream: bulk, subscription topic: 7, domain: example.com, created: 2026-05-19T12:00:00Z)"
+    );
+  });
+
   it("returns a filter-specific message when nothing matches the email filter", async () => {
     mockClient.suppressions.getList.mockResolvedValue([]);
 

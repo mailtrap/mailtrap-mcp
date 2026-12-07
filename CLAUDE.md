@@ -52,7 +52,7 @@ Schema files define a JSON Schema–shaped object for MCP; optional Zod schemas 
 ### Environment Variables Required
 
 - `MAILTRAP_API_TOKEN`: Required API token from Mailtrap
-- `MAILTRAP_ACCOUNT_ID`: Required by account-scoped tools — templates, get-sending-stats, email logs, sandbox list/show, domains, suppressions. Not needed by send-email, send-sandbox-email, the batch-send-* tools, the email campaign tools, get-marketing-stats, the company info tools or the tracking opt-out tools, which resolve the account from the API token. Not needed by list-accounts, which lists the accounts.
+- `MAILTRAP_ACCOUNT_ID`: Required by account-scoped tools — templates, get-sending-stats, email logs, sandbox list/show, domains, suppressions. Not needed by send-email, send-sandbox-email, the batch-send-* tools, the email campaign tools, the subscription topic tools, get-marketing-stats, the company info tools or the tracking opt-out tools, which resolve the account from the API token. Not needed by list-accounts, which lists the accounts.
 - `DEFAULT_FROM_EMAIL`: Optional. Default sender email when the tool does not receive a `from` parameter (send-email, send-sandbox-email).
 - `MAILTRAP_SANDBOX_ID`: Optional. Default sandbox ID when a tool does not receive `sandbox_id` (legacy `test_inbox_id` on send-sandbox-email, get-sandbox-messages, show-sandbox-email-message). Enables switching sandboxes per call via parameters.
 - `MAILTRAP_TEST_INBOX_ID`: Deprecated fallback for `MAILTRAP_SANDBOX_ID` (still honored; logs a deprecation once when used).
@@ -147,7 +147,7 @@ The tools that act on an existing domain, and the company info tools, take `doma
 
 #### Suppressions
 
-- **list-suppressions**: List or search suppressions; optional `email` filter. Up to 1000 results per call.
+- **list-suppressions**: List or search suppressions; optional `email` filter; `include_topic_unsubscriptions` adds `topic unsubscription` rows with their topic and domain. Up to 1000 results per call.
 - **create-suppression**: Add an email address to the suppression list.
 - **delete-suppression**: Delete a suppression by ID.
 
@@ -163,16 +163,16 @@ The tools that act on an existing domain, and the company info tools, take `doma
 
 - **list-webhooks**: List all webhooks for the account.
 - **get-webhook**: Get a single webhook by ID. `signing_secret` is not returned (only on create).
-- **create-webhook**: Create a webhook. Response includes `signing_secret` (returned only on creation — must be stored by caller). `webhook_type` supports `email_sending`, `audit_log`, and `inbound_receiving`; `inbound_inbox_id` optionally scopes an `inbound_receiving` webhook to one inbox (omit to apply to all inboxes).
+- **create-webhook**: Create a webhook. Response includes `signing_secret` (returned only on creation — must be stored by caller). `webhook_type` supports `email_sending`, `campaigns`, `audit_log`, and `inbound_receiving`; `subscription_preferences_update` in `event_types` applies to `bulk` `email_sending` and to `campaigns` webhooks only; `inbound_inbox_id` optionally scopes an `inbound_receiving` webhook to one inbox (omit to apply to all inboxes).
 - **update-webhook**: Update a webhook's mutable fields (`url`, `active`, `payload_format`, `event_types`, `inbound_inbox_id`). Immutable: `webhook_type`, `sending_stream`, `domain_id`.
 - **delete-webhook**: Permanently delete a webhook by ID. Returns the deleted record.
 
 
 #### Contacts
 
-- **get-contact**: Get a contact by ID or email. Returns list memberships, status, custom fields.
-- **create-contact**: Create a contact. Requires `email`; optional `fields`, `list_ids`, `unsubscribed`.
-- **update-contact**: Update a contact by ID or email. `list_ids` replaces; `list_ids_included`/`_excluded` add/remove.
+- **get-contact**: Get a contact by ID or email. Returns list memberships, status, custom fields, `subscription_topics` (absent without topics, `null` when unreadable).
+- **create-contact**: Create a contact. Requires `email`; optional `fields`, `list_ids`, `unsubscribed`, `subscription_topics` (`{ subscription_topic_id, domain_id, status }` entries).
+- **update-contact**: Update a contact by ID or email. `list_ids` replaces; `list_ids_included`/`_excluded` add/remove; `subscription_topics` sets the given topic/domain pairs and keeps the rest.
 - **delete-contact**: Permanently delete a contact by ID or email.
 - **create-contact-event**: Record a contact event (`name` + `params`) for a contact. Triggers automations.
 
@@ -197,7 +197,7 @@ The tools that act on an existing domain, and the company info tools, take `doma
 
 #### Contact Imports & Exports
 
-- **create-contact-import**: Bulk import contacts (array of `{ email, fields?, list_ids_included?, list_ids_excluded? }`). Returns an import job.
+- **create-contact-import**: Bulk import contacts (array of `{ email, fields?, list_ids_included?, list_ids_excluded?, subscription_topics? }`). Returns an import job.
 - **get-contact-import**: Get the status of a contact import job (`created`/`started`/`finished`/`failed`) and counts.
 - **create-contact-export**: Export contacts matching AND-combined filters (`name`/`operator`/`value`). Returns an export job; poll for download URL.
 - **get-contact-export**: Get the status of a contact export job. `url` is populated when `status: finished`.
@@ -207,7 +207,7 @@ The tools that act on an existing domain, and the company info tools, take `doma
 
 - **list-email-campaigns**: List the account's email campaigns, newest first, with page-token pagination (`token`, `per_page`) and optional `search` filter by name.
 - **get-email-campaign**: Get an email campaign by ID.
-- **create-email-campaign**: Create a `draft` campaign. Requires `name`, `domain_id` (from `list-domains`), `from_local_part`, and `template_attributes.subject`.
+- **create-email-campaign**: Create a `draft` campaign. Requires `name`, `domain_id` (from `list-domains`), `from_local_part`, and `template_attributes.subject`. Optional `subscription_topic_id` (from `list-subscription-topics`; can be changed on update but not removed).
 - **update-email-campaign**: Update a `draft` campaign (partial; template edited in place). Only `draft` campaigns can be updated.
 - **delete-email-campaign**: Delete a campaign by ID (only a campaign in the `draft` state can be deleted).
 - **start-email-campaign**: Start sending a `draft` campaign immediately.
@@ -216,6 +216,14 @@ The tools that act on an existing domain, and the company info tools, take `doma
 - **terminate-email-campaign**: Terminate a sending campaign (`started`/`queued`/`paused`), aborting the in-flight send.
 - **reset-email-campaign**: Reset a `scheduled` campaign back to `draft`.
 - **get-email-campaign-stats**: Aggregated campaign stats (counts + rates), optional `start_date`/`end_date` window (`YYYY-MM-DD`).
+
+
+#### Subscription Topics
+
+Need Subscription Topics on the account (403 otherwise).
+
+- **list-subscription-topics**: List the account's topics with page-token pagination (`token`, `per_page`); deleted topics are left out. `domain_id: null` means every domain.
+- **get-subscription-topic**: Get a topic by ID; a deleted topic comes back with `deleted_at` set.
 
 
 #### General / Account-admin

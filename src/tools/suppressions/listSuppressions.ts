@@ -8,12 +8,18 @@ import {
 
 async function listSuppressions({
   email,
+  include_topic_unsubscriptions,
 }: ListSuppressionsRequest = {}): Promise<ToolResponse> {
   try {
     const mailtrap = requireClient("suppressions");
 
+    const options = {
+      ...(email && { email }),
+      ...(include_topic_unsubscriptions && { include_topic_unsubscriptions }),
+    };
+
     const suppressions = (await mailtrap.suppressions.getList(
-      email ? { email } : undefined
+      Object.keys(options).length > 0 ? options : undefined
     )) as Suppression[] | null | undefined;
 
     if (!suppressions || suppressions.length === 0) {
@@ -24,10 +30,19 @@ async function listSuppressions({
       );
     }
 
-    const lines = suppressions.map(
-      (s) =>
-        `• ${s.email} (ID: ${s.id}, type: ${s.type}, stream: ${s.sending_stream}, created: ${s.created_at})`
-    );
+    const lines = suppressions.map((s) => {
+      const details = [
+        `ID: ${s.id}`,
+        `type: ${s.type}`,
+        `stream: ${s.sending_stream}`,
+      ];
+      if (s.subscription_topic_id != null) {
+        details.push(`subscription topic: ${s.subscription_topic_id}`);
+        if (s.domain_name) details.push(`domain: ${s.domain_name}`);
+      }
+      details.push(`created: ${s.created_at}`);
+      return `• ${s.email} (${details.join(", ")})`;
+    });
 
     return buildSuccessResponse(
       `Suppressions (${suppressions.length}):\n\n${lines.join("\n")}`
