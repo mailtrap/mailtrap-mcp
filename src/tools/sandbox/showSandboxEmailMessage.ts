@@ -56,8 +56,8 @@ async function showEmailMessage({
     const sandboxClient = getSandboxClient(inboxId);
 
     // Get message details
-    // The showEmailMessage method takes inboxId and messageId
-    const message = await sandboxClient.testing.messages.showEmailMessage(
+    // The showEmailMessage method takes sandboxId and messageId
+    const message = await sandboxClient.sandbox.messages.showEmailMessage(
       inboxId,
       message_id
     );
@@ -75,10 +75,10 @@ async function showEmailMessage({
     }
 
     // Get HTML and text content; either may not be available
-    const htmlContent = await sandboxClient.testing.messages
+    const htmlContent = await sandboxClient.sandbox.messages
       .getHtmlMessage(inboxId, message_id)
       .catch(() => "");
-    const textContent = await sandboxClient.testing.messages
+    const textContent = await sandboxClient.sandbox.messages
       .getTextMessage(inboxId, message_id)
       .catch(() => "");
 
@@ -116,7 +116,7 @@ async function showEmailMessage({
 
     if (include_spam_report) {
       try {
-        const spamReport = await sandboxClient.testing.messages.getSpamScore(
+        const spamReport = await sandboxClient.sandbox.messages.getSpamScore(
           inboxId,
           message_id
         );
@@ -132,7 +132,7 @@ async function showEmailMessage({
     if (include_html_analysis) {
       try {
         const htmlAnalysis =
-          await sandboxClient.testing.messages.getHtmlAnalysis(
+          await sandboxClient.sandbox.messages.getHtmlAnalysis(
             inboxId,
             message_id
           );
