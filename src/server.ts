@@ -940,7 +940,7 @@ const tools = [
   {
     name: "create-contact",
     description:
-      "Create a new contact. Requires `email`; optionally accepts custom `fields`, `list_ids` to subscribe to, `unsubscribed` to start in unsubscribed status, and `subscription_topics` preferences. A 503 means the contact was saved but its topic preferences were not: send them again with update-contact.",
+      "Create a new contact. Requires `email`; optionally accepts custom `fields`, `list_ids` to subscribe to, `unsubscribed` to start in unsubscribed status, and `subscription_topics` preferences.",
     inputSchema: createContactSchema,
     handler: createContact,
     annotations: {
@@ -950,7 +950,7 @@ const tools = [
   {
     name: "update-contact",
     description:
-      "Update a contact (identified by ID or email). `list_ids` replaces the membership set; `list_ids_included`/`list_ids_excluded` add/remove without disturbing the rest. `subscription_topics` sets the given topic and domain pairs and keeps the others. A 503 means the contact was saved but its topic preferences were not: send them again.",
+      "Update a contact (identified by ID or email). `list_ids` replaces the membership set; `list_ids_included`/`list_ids_excluded` add/remove without disturbing the rest. `subscription_topics` sets the given topic and domain pairs and keeps the others.",
     inputSchema: updateContactSchema,
     handler: updateContact,
     annotations: {

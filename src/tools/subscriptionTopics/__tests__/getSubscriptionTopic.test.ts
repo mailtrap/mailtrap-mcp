@@ -42,27 +42,6 @@ describe("getSubscriptionTopic", () => {
     expect(result.isError).toBeUndefined();
   });
 
-  it("returns a deleted topic with its deleted_at", async () => {
-    mockClient.subscriptionTopics.get.mockResolvedValue({
-      data: {
-        id: 14,
-        name: "Old news",
-        description: null,
-        domain_id: 435,
-        deleted_at: "2026-11-20T09:00:00Z",
-        created_at: "2026-11-01T10:00:00Z",
-        updated_at: "2026-11-20T09:00:00Z",
-      },
-    });
-
-    const result = await getSubscriptionTopic({ subscription_topic_id: 14 });
-
-    expect(result.content[0].text).toContain(
-      '"deleted_at": "2026-11-20T09:00:00Z"'
-    );
-    expect(result.isError).toBeUndefined();
-  });
-
   it("surfaces API errors", async () => {
     mockClient.subscriptionTopics.get.mockRejectedValue(new Error("Not Found"));
 

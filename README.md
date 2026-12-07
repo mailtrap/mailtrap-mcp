@@ -1003,7 +1003,7 @@ Create a new contact.
 - `fields` (optional): Custom field values keyed by merge tag (e.g. `first_name`). String, number, or boolean values
 - `list_ids` (optional): IDs of contact lists to subscribe this contact to
 - `unsubscribed` (optional, boolean): Create the contact in `unsubscribed` status
-- `subscription_topics` (optional): Subscription topic preferences as `{ subscription_topic_id, domain_id, status }` entries, `status` being `subscribed` or `unsubscribed`. Topic and domain pairs left out keep their status. Fails with a 422 on an account without Subscription Topics; a 503 means the contact was saved but its topic preferences were not, so send them again with `update-contact`
+- `subscription_topics` (optional): Subscription topic preferences as `{ subscription_topic_id, domain_id, status }` entries, `status` being `subscribed` or `unsubscribed`. Topic and domain pairs left out keep their status. Not available on an account without Subscription Topics
 
 ### update-contact
 

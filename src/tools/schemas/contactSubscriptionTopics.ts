@@ -24,7 +24,7 @@ const contactSubscriptionTopicsParamSchema = {
     additionalProperties: false,
   },
   description:
-    "Subscription topic preferences to set, one entry per topic and domain. Topic and domain pairs left out keep their status. Fails with a 422 on an account without Subscription Topics.",
+    "Subscription topic preferences to set, one entry per topic and domain. Topic and domain pairs left out keep their status. Not available on an account without Subscription Topics.",
 };
 
 export default contactSubscriptionTopicsParamSchema;

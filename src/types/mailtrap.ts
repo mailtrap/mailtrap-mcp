@@ -496,13 +496,11 @@ export type ContactFields = Record<string, ContactFieldValue>;
 
 export type ContactStatus = "subscribed" | "unsubscribed";
 
-export type SubscriptionTopicStatus = "subscribed" | "unsubscribed";
-
 /** A contact's status for one subscription topic on one domain. */
 export interface ContactSubscriptionTopic {
   subscription_topic_id: number;
   domain_id: number;
-  status: SubscriptionTopicStatus;
+  status: ContactStatus;
 }
 
 export interface Contact {

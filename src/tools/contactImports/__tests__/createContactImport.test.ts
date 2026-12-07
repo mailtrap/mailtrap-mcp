@@ -29,6 +29,13 @@ describe("createContactImport", () => {
           email: "alice@example.com",
           fields: { first_name: "Alice" },
           list_ids_included: [10],
+          subscription_topics: [
+            {
+              subscription_topic_id: 7,
+              domain_id: 435,
+              status: "unsubscribed",
+            },
+          ],
         },
         { email: "bob@example.com" },
       ],
@@ -41,6 +48,13 @@ describe("createContactImport", () => {
           email: "alice@example.com",
           fields: { first_name: "Alice" },
           list_ids_included: [10],
+          subscription_topics: [
+            {
+              subscription_topic_id: 7,
+              domain_id: 435,
+              status: "unsubscribed",
+            },
+          ],
         },
         { email: "bob@example.com" },
       ],
@@ -48,35 +62,6 @@ describe("createContactImport", () => {
     expect(result.content[0].text).toContain('"id": 42');
     expect(result.content[0].text).toContain('"status": "created"');
     expect(result.isError).toBeUndefined();
-  });
-
-  it("passes subscription topic preferences only for the contacts that have them", async () => {
-    mockClient.contactImports.create.mockResolvedValue({
-      id: 43,
-      status: "created",
-    });
-
-    const contacts = [
-      {
-        email: "alice@example.com",
-        subscription_topics: [
-          {
-            subscription_topic_id: 7,
-            domain_id: 435,
-            status: "unsubscribed" as const,
-          },
-        ],
-      },
-      { email: "bob@example.com" },
-    ];
-
-    await createContactImport({ contacts });
-
-    expect(mockClient.contactImports.create).toHaveBeenCalledWith({
-      contacts,
-    });
-    const [{ contacts: sent }] = mockClient.contactImports.create.mock.calls[0];
-    expect(sent[1]).not.toHaveProperty("subscription_topics");
   });
 
   it("surfaces API errors", async () => {

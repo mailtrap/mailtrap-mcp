@@ -36,7 +36,7 @@ const updateWebhookSchema = {
         ],
       },
       description:
-        "Events to subscribe to. Required for `email_sending` and `campaigns` webhooks; not accepted by the other types. `subscription_preferences_update` (a contact changed their subscription topic preferences) applies only to `email_sending` webhooks on the `bulk` stream and to `campaigns` webhooks.",
+        "Events to subscribe to. Applies only to `email_sending` and `campaigns` webhooks; `subscription_preferences_update` only to `bulk` `email_sending` webhooks and to `campaigns` webhooks.",
     },
     inbound_inbox_id: {
       type: "number",

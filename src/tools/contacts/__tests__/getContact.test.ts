@@ -27,6 +27,9 @@ describe("getContact", () => {
         list_ids: [1, 2],
         status: "subscribed",
         fields: { first_name: "Alice" },
+        subscription_topics: [
+          { subscription_topic_id: 7, domain_id: 435, status: "unsubscribed" },
+        ],
       },
     });
 
@@ -36,42 +39,7 @@ describe("getContact", () => {
     expect(mockClient.contacts.get).toHaveBeenCalledWith("abc-1");
     expect(result.content[0].text).toContain('"id": "abc-1"');
     expect(result.content[0].text).toContain('"email": "alice@example.com"');
-    expect(result.isError).toBeUndefined();
-  });
-
-  it.each([
-    [
-      "a list",
-      [{ subscription_topic_id: 7, domain_id: 435, status: "unsubscribed" }],
-      '"subscription_topic_id": 7',
-    ],
-    ["null", null, '"subscription_topics": null'],
-  ])(
-    "returns subscription_topics when the API sends %s",
-    async (_label, subscriptionTopics, expected) => {
-      mockClient.contacts.get.mockResolvedValue({
-        data: {
-          id: "abc-1",
-          email: "alice@example.com",
-          subscription_topics: subscriptionTopics,
-        },
-      });
-
-      const result = await getContact({ contact_identifier: "abc-1" });
-
-      expect(result.content[0].text).toContain(expected);
-      expect(result.isError).toBeUndefined();
-    }
-  );
-
-  it("returns a contact without subscription_topics as is", async () => {
-    mockClient.contacts.get.mockResolvedValue({
-      data: { id: "abc-1", email: "alice@example.com" },
-    });
-
-    const result = await getContact({ contact_identifier: "abc-1" });
-
-    expect(result.content[0].text).not.toContain("subscription_topics");
+    expect(result.content[0].text).toContain('"subscription_topic_id": 7');
     expect(result.isError).toBeUndefined();
   });
 

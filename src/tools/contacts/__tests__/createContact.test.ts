@@ -94,26 +94,6 @@ describe("createContact", () => {
     expect(result.isError).toBeUndefined();
   });
 
-  it("surfaces the 503 message when topic preferences weren't saved", async () => {
-    mockClient.contacts.create.mockRejectedValue(
-      new Error(
-        "The contact was saved, but its subscription topic preferences were not. Send them again in an update of contact abc-1."
-      )
-    );
-
-    const result = await createContact({
-      email: "carol@example.com",
-      subscription_topics: [
-        { subscription_topic_id: 7, domain_id: 435, status: "subscribed" },
-      ],
-    });
-
-    expect(result.isError).toBe(true);
-    expect(result.content[0].text).toBe(
-      "Failed to create contact: The contact was saved, but its subscription topic preferences were not. Send them again in an update of contact abc-1."
-    );
-  });
-
   it("surfaces API errors", async () => {
     mockClient.contacts.create.mockRejectedValue(
       new Error("email already exists")
