@@ -1,0 +1,98 @@
+manifest.json
+  s_bbc36db98ad2a7::t_6bf88f186ca3fb 413-420,473-476
+src/tools/suppressions/__tests__/listSuppressions.test.ts
+  s_bbc36db98ad2a7::t_45f682482d6603 62-106
+src/tools/subscriptionTopics/__tests__/listSubscriptionTopics.test.ts
+  s_bbc36db98ad2a7::t_f55405b0bb07b2 1-126
+src/tools/contacts/__tests__/updateContact.test.ts
+  s_bbc36db98ad2a7::t_e851e6a617ec84 63-128
+src/tools/emailCampaigns/schemas/createEmailCampaign.ts
+  s_bbc36db98ad2a7::t_ba04c74c30ce2b 102-105,107,146
+  s_bbc36db98ad2a7::t_8bcf8e2d60b033 106
+src/tools/emailLogs/__tests__/emailLogEventFormat.test.ts
+  s_bbc36db98ad2a7::t_45f682482d6603 49-64
+src/tools/subscriptionTopics/__tests__/getSubscriptionTopic.test.ts
+  s_bbc36db98ad2a7::t_49772ae2638970 67
+  s_bbc36db98ad2a7::t_2f2dc7f8eaf71c 1-66,68-76
+CLAUDE.md
+  s_bbc36db98ad2a7::t_80602171d99dd5 55,150,166,173-175,200,210,221-226
+  s_bbc36db98ad2a7::t_d4bc3c60b8f065 227-228
+src/tools/emailCampaigns/__tests__/createEmailCampaign.test.ts
+  s_bbc36db98ad2a7::t_473d2a065af001 60,69-77
+  s_bbc36db98ad2a7::t_114cac6d80b3ad 78-79
+src/tools/contacts/schemas/updateContact.ts
+  s_bbc36db98ad2a7::t_126c4536c885be 1
+  s_bbc36db98ad2a7::t_c065ebf320f994 2,43
+src/tools/subscriptionTopics/index.ts
+  s_bbc36db98ad2a7::t_b480e2071f9b1d 1-11
+src/tools/emailLogs/utils/emailLogEventFormat.ts
+  s_bbc36db98ad2a7::t_18e50a62d0cce5 54-58
+src/server.ts
+  s_bbc36db98ad2a7::t_ed666c243683b3 933
+  s_bbc36db98ad2a7::t_1a116a593e77ce 225-230,825,903,943,953,1222-1241
+src/tools/contacts/__tests__/createContact.test.ts
+  s_bbc36db98ad2a7::t_e851e6a617ec84 68-116
+src/types/mailtrap.ts
+  s_bbc36db98ad2a7::t_6e38a57d48872d 370-377,404-405,410,417,426-430,445-446,499-507,516-520,536,547,636,766,807,821,863-884
+  s_bbc36db98ad2a7::t_64213d486e3833 885
+src/tools/webhooks/schemas/updateWebhook.ts
+  s_bbc36db98ad2a7::t_18e50a62d0cce5 35,39
+src/tools/webhooks/schemas/createWebhook.ts
+  s_bbc36db98ad2a7::t_18e50a62d0cce5 10,12,43,47
+  s_bbc36db98ad2a7::t_1a116a593e77ce 52
+src/tools/contactImports/__tests__/createContactImport.test.ts
+  s_bbc36db98ad2a7::t_974f273ea68301 53-81
+src/tools/subscriptionTopics/getSubscriptionTopic.ts
+  s_bbc36db98ad2a7::t_978937471f30b9 1-27
+src/tools/emailCampaigns/schemas/updateEmailCampaign.ts
+  s_bbc36db98ad2a7::t_8bcf8e2d60b033 111
+  s_bbc36db98ad2a7::t_ba04c74c30ce2b 107-110,112,153
+src/tools/subscriptionTopics/schemas/listSubscriptionTopics.ts
+  s_bbc36db98ad2a7::t_844dbe486daaab 1-30
+src/tools/contacts/schemas/createContact.ts
+  s_bbc36db98ad2a7::t_c065ebf320f994 2,27
+  s_bbc36db98ad2a7::t_126c4536c885be 1
+src/tools/subscriptionTopics/listSubscriptionTopics.ts
+  s_bbc36db98ad2a7::t_48e918830a60f3 1-47
+src/tools/suppressions/schemas/listSuppressions.ts
+  s_bbc36db98ad2a7::t_27f0ba006c5ced 9-13
+src/tools/contactImports/schemas/createContactImport.ts
+  s_bbc36db98ad2a7::t_126c4536c885be 1
+  s_bbc36db98ad2a7::t_c065ebf320f994 2,9,35
+src/tools/emailCampaigns/__tests__/updateEmailCampaign.test.ts
+  s_bbc36db98ad2a7::t_473d2a065af001 64-91
+src/tools/schemas/contactSubscriptionTopics.ts
+  s_bbc36db98ad2a7::t_126c4536c885be 2,29-30
+  s_bbc36db98ad2a7::t_8b10a816d896fb 1,3-28
+src/tools/subscriptionTopics/schemas/getSubscriptionTopic.ts
+  s_bbc36db98ad2a7::t_0bf700fbf1dcba 1-15
+src/tools/webhooks/__tests__/createWebhook.test.ts
+  s_bbc36db98ad2a7::t_49772ae2638970 109-139
+src/tools/suppressions/listSuppressions.ts
+  s_bbc36db98ad2a7::t_27f0ba006c5ced 11,16-20,22
+  s_bbc36db98ad2a7::t_dc92ec19a75204 33,45
+  s_bbc36db98ad2a7::t_7587485d53bbdb 34-44
+src/tools/webhooks/__tests__/updateWebhook.test.ts
+  s_bbc36db98ad2a7::t_49772ae2638970 91-117
+src/tools/contacts/__tests__/getContact.test.ts
+  s_bbc36db98ad2a7::t_e851e6a617ec84 42-77
+README.md
+  s_bbc36db98ad2a7::t_a89f01b9f5fc24 37,270-276,887,959,963-964,977,990,1006,1021,1138,1205,1214,1275-1290
+  s_bbc36db98ad2a7::t_dc820c9411f8c0 1291
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1f0702cd8957131a9868e3b73c5f33e1f1b89cf0",
+  "prompts": {},
+  "sessions": {
+    "s_bbc36db98ad2a7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d39a910d-c526-47f6-a25b-537736ba3da5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Maciej Walusiak <maciej.walusiak@railsware.com>"
+    }
+  }
+}
