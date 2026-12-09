@@ -29,6 +29,13 @@ describe("createContactImport", () => {
           email: "alice@example.com",
           fields: { first_name: "Alice" },
           list_ids_included: [10],
+          subscription_topics: [
+            {
+              subscription_topic_id: 7,
+              domain_id: 435,
+              status: "unsubscribed",
+            },
+          ],
         },
         { email: "bob@example.com" },
       ],
@@ -41,6 +48,13 @@ describe("createContactImport", () => {
           email: "alice@example.com",
           fields: { first_name: "Alice" },
           list_ids_included: [10],
+          subscription_topics: [
+            {
+              subscription_topic_id: 7,
+              domain_id: 435,
+              status: "unsubscribed",
+            },
+          ],
         },
         { email: "bob@example.com" },
       ],

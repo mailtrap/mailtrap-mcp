@@ -34,7 +34,7 @@ Before using this MCP server, you need to:
 **Required Environment Variables:**
 
 - `MAILTRAP_API_TOKEN` - Required for all functionality
-- `MAILTRAP_ACCOUNT_ID` - Required for templates, get-sending-stats, email logs, sandbox list/show, domains, and suppressions. Optional only for the send tools (send-email, send-sandbox-email, and the batch-send-\* tools), the email campaign tools, get-marketing-stats, the company info tools, the tracking opt-out tools, and list-accounts.
+- `MAILTRAP_ACCOUNT_ID` - Required for templates, get-sending-stats, email logs, sandbox list/show, domains, and suppressions. Optional only for the send tools (send-email, send-sandbox-email, and the batch-send-\* tools), the email campaign tools, the subscription topic tools, get-marketing-stats, the company info tools, the tracking opt-out tools, and list-accounts.
 
 **Optional (can be passed as tool parameters instead):**
 
@@ -266,6 +266,13 @@ Once configured, you can ask agent to send emails and manage templates, for exam
 - "Import contacts from this CSV into my onboarding list"
 - "Export all contacts from my newsletter list"
 - "Record a 'trial_started' event for contact john.doe@example.com"
+
+**Subscription Topics:**
+
+- "List my subscription topics"
+- "Unsubscribe john.doe@example.com from the 'Product updates' topic on domain 3938"
+- "Create a draft campaign under the 'Weekly digest' topic"
+- "Who unsubscribed from a subscription topic?"
 
 **Webhooks:**
 
@@ -877,6 +884,7 @@ List or search suppressions (hard bounces, spam complaints, unsubscriptions, man
 **Parameters:**
 
 - `email` (optional): Email filter. Returns only suppressions matching this address.
+- `include_topic_unsubscriptions` (optional, boolean): Also list `topic unsubscription` rows, contacts who unsubscribed from one subscription topic, with the topic ID and domain. Needs a token that can read contacts. These rows can't be deleted.
 
 ### create-suppression
 
@@ -948,12 +956,12 @@ Create a webhook. The response includes a `signing_secret` for verifying webhook
 **Parameters:**
 
 - `url` (required): URL Mailtrap will POST webhook events to
-- `webhook_type` (required): `"email_sending"`, `"audit_log"`, or `"inbound_receiving"`
+- `webhook_type` (required): `"email_sending"`, `"campaigns"`, `"audit_log"`, or `"inbound_receiving"`
 - `active` (optional, boolean): defaults to `true`
 - `payload_format` (optional): `"json"` or `"jsonlines"`. Defaults to `"json"`
 - `sending_stream` (optional, `email_sending` only): `"transactional"` or `"bulk"`
-- `event_types` (optional, `email_sending` only): array of `delivery`, `soft_bounce`, `bounce`, `suspension`, `unsubscribe`, `open`, `spam_complaint`, `click`, `reject`
-- `domain_id` (optional, `email_sending` only): domain ID to scope this webhook to
+- `event_types` (required for `email_sending` and `campaigns`): array of `delivery`, `soft_bounce`, `bounce`, `suspension`, `unsubscribe`, `open`, `spam_complaint`, `click`, `reject`, `subscription_preferences_update`. `subscription_preferences_update` (a contact changed their subscription topic preferences) applies only to `bulk` `email_sending` webhooks and to `campaigns` webhooks
+- `domain_id` (optional, `email_sending` and `campaigns` only): domain ID to scope this webhook to
 - `inbound_inbox_id` (optional, `inbound_receiving` only): ID of the inbound inbox the webhook is linked to; omit to apply to all inboxes in the account
 
 ### update-webhook
@@ -966,7 +974,7 @@ Update a webhook's mutable fields. `webhook_type`, `sending_stream`, and `domain
 - `url` (optional): New webhook URL
 - `active` (optional, boolean): Enable or disable the webhook
 - `payload_format` (optional): `"json"` or `"jsonlines"`
-- `event_types` (optional, `email_sending` only): array of `delivery`, `soft_bounce`, `bounce`, `suspension`, `unsubscribe`, `open`, `spam_complaint`, `click`, `reject`
+- `event_types` (optional, `email_sending` and `campaigns` only): array of `delivery`, `soft_bounce`, `bounce`, `suspension`, `unsubscribe`, `open`, `spam_complaint`, `click`, `reject`, `subscription_preferences_update` (`bulk` `email_sending` and `campaigns` webhooks only)
 - `inbound_inbox_id` (optional, `inbound_receiving` only): ID of the inbound inbox the webhook is linked to
 
 ### delete-webhook
@@ -979,7 +987,7 @@ Permanently delete a webhook by ID. Returns the deleted webhook record.
 
 ### get-contact
 
-Get a contact by ID or email. Returns the full contact record (list memberships, status, custom fields).
+Get a contact by ID or email. Returns the full contact record (list memberships, status, custom fields, and `subscription_topics`: the contact's status per subscription topic and domain, absent without Subscription Topics on the account and `null` when they couldn't be read).
 
 **Parameters:**
 
@@ -995,6 +1003,7 @@ Create a new contact.
 - `fields` (optional): Custom field values keyed by merge tag (e.g. `first_name`). String, number, or boolean values
 - `list_ids` (optional): IDs of contact lists to subscribe this contact to
 - `unsubscribed` (optional, boolean): Create the contact in `unsubscribed` status
+- `subscription_topics` (optional): Subscription topic preferences as `{ subscription_topic_id, domain_id, status }` entries, `status` being `subscribed` or `unsubscribed`. Topic and domain pairs left out keep their status. Not available on an account without Subscription Topics
 
 ### update-contact
 
@@ -1009,6 +1018,7 @@ Update an existing contact identified by ID or email. `list_ids` replaces the co
 - `list_ids_included` (optional): List IDs to add (additive)
 - `list_ids_excluded` (optional): List IDs to remove
 - `unsubscribed` (optional, boolean): Set to `unsubscribed` (true) or `subscribed` (false)
+- `subscription_topics` (optional): Subscription topic preferences to set, as in `create-contact`
 
 ### delete-contact
 
@@ -1125,6 +1135,7 @@ Bulk import contacts. Returns an import job record; poll its status with `get-co
   - `fields` (optional): Custom field values keyed by merge tag (string or number values)
   - `list_ids_included` (optional): List IDs to add the contact to
   - `list_ids_excluded` (optional): List IDs to remove the contact from
+  - `subscription_topics` (optional): Subscription topic preferences, as in `create-contact`
 
 ### get-contact-import
 
@@ -1191,6 +1202,7 @@ Create a new email campaign. The campaign is always created in the `draft` state
 - `delivery_options` (optional): Delivery throttling options (`emails_per_hour`)
 - `contact_list_ids` (optional): IDs of contact lists to send to (treated as the full set of included lists)
 - `contact_segment_ids` (optional): IDs of contact segments to send to (treated as the full set of included segments)
+- `subscription_topic_id` (optional): ID of the campaign's subscription topic, as returned by `list-subscription-topics`. The topic must cover the campaign's domain. Ignored on an account without Subscription Topics
 
 ### update-email-campaign
 
@@ -1199,7 +1211,7 @@ Update a `draft` email campaign. Only the provided fields change; the template i
 **Parameters:**
 
 - `email_campaign_id` (required): ID of the email campaign to update
-- All other parameters are optional and identical to `create-email-campaign` (`name`, `domain_id`, `from_local_part`, `from_display_name`, `reply_to`, `template_attributes`, `delivery_mode`, `delivery_options`, `contact_list_ids`, `contact_segment_ids`)
+- All other parameters are optional and identical to `create-email-campaign` (`name`, `domain_id`, `from_local_part`, `from_display_name`, `reply_to`, `template_attributes`, `delivery_mode`, `delivery_options`, `contact_list_ids`, `contact_segment_ids`, `subscription_topic_id`). A campaign's subscription topic can be changed but not removed
 
 ### delete-email-campaign
 
@@ -1259,6 +1271,23 @@ Get aggregated performance statistics for an email campaign (counts and rates fo
 - `email_campaign_id` (required): ID of the email campaign
 - `start_date` (optional): Start of the aggregation window (inclusive), `YYYY-MM-DD`. Defaults to the day the campaign was last started
 - `end_date` (optional): End of the aggregation window (inclusive), `YYYY-MM-DD`. Defaults to the current date
+
+### list-subscription-topics
+
+List the account's subscription topics, with page-token pagination. Deleted topics are left out. A topic whose `domain_id` is `null` covers every domain. The account needs Subscription Topics enabled; otherwise the API answers 403.
+
+**Parameters:**
+
+- `token` (optional): Page number to retrieve (page-token pagination). Defaults to `1`
+- `per_page` (optional): Number of topics per page. Defaults to `50`, maximum `100`
+
+### get-subscription-topic
+
+Get a subscription topic by ID. A deleted topic is returned too, with `deleted_at` set. The account needs Subscription Topics enabled; otherwise the API answers 403.
+
+**Parameters:**
+
+- `subscription_topic_id` (required): ID of the subscription topic
 
 ### list-accounts
 

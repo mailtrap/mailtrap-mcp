@@ -99,6 +99,12 @@ const createEmailCampaignSchema = {
       description:
         "IDs of contact segments to send to. Treated as the full set of included segments.",
     },
+    subscription_topic_id: {
+      type: "integer",
+      minimum: 1,
+      description:
+        "ID of the campaign's subscription topic, as returned by list-subscription-topics. The topic must cover the campaign's domain. Ignored on an account without Subscription Topics.",
+    },
   },
   required: ["name", "domain_id", "from_local_part", "template_attributes"],
   additionalProperties: false,
@@ -137,6 +143,7 @@ export const createEmailCampaignZod = z
     delivery_options: deliveryOptionsZod.optional(),
     contact_list_ids: z.array(z.number().int()).optional(),
     contact_segment_ids: z.array(z.number().int()).optional(),
+    subscription_topic_id: z.number().int().min(1).optional(),
   })
   .strict();
 

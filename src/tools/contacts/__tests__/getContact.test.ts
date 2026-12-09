@@ -27,6 +27,9 @@ describe("getContact", () => {
         list_ids: [1, 2],
         status: "subscribed",
         fields: { first_name: "Alice" },
+        subscription_topics: [
+          { subscription_topic_id: 7, domain_id: 435, status: "unsubscribed" },
+        ],
       },
     });
 
@@ -36,6 +39,7 @@ describe("getContact", () => {
     expect(mockClient.contacts.get).toHaveBeenCalledWith("abc-1");
     expect(result.content[0].text).toContain('"id": "abc-1"');
     expect(result.content[0].text).toContain('"email": "alice@example.com"');
+    expect(result.content[0].text).toContain('"subscription_topic_id": 7');
     expect(result.isError).toBeUndefined();
   });
 

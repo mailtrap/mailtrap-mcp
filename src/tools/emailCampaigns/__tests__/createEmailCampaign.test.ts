@@ -57,12 +57,24 @@ describe("createEmailCampaign", () => {
       delivery_options: { emails_per_hour: 1000 },
       contact_list_ids: [55, 56],
       contact_segment_ids: [12],
+      subscription_topic_id: 7,
     };
 
     const result = await createEmailCampaign(params);
 
     expect(mockClient.emailCampaigns.create).toHaveBeenCalledWith(params);
     expect(result.isError).toBeUndefined();
+  });
+
+  it("rejects a null subscription_topic_id", async () => {
+    const result = await createEmailCampaign({
+      ...validParams,
+      subscription_topic_id: null,
+    });
+
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain("subscription_topic_id");
+    expect(mockClient.emailCampaigns.create).not.toHaveBeenCalled();
   });
 
   it("rejects input without a template subject", async () => {

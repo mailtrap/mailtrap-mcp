@@ -49,7 +49,10 @@ export function formatEventDetailLines(
       add("Spam feedback type", details.spam_feedback_type);
       break;
     case "unsubscribe":
+    case "topic_unsubscribe":
+    case "topic_resubscribe":
       add("Client IP", details.web_ip_address);
+      add("Subscription topic ID", details.subscription_topic_id);
       break;
     case "reject":
     case "suspension":

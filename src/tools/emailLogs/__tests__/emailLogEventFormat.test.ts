@@ -46,6 +46,22 @@ describe("emailLogEventFormat", () => {
       expect(text).toContain("Provider response: Mailbox unavailable");
     });
 
+    it.each(["topic_unsubscribe", "topic_resubscribe"])(
+      "formats %s with client IP and subscription topic",
+      (eventType) => {
+        const text = formatEmailLogEvent({
+          event_type: eventType,
+          created_at: "2025-01-01T00:00:00Z",
+          details: { web_ip_address: "10.0.0.1", subscription_topic_id: 7 },
+        });
+        expect(text).toBe(
+          `  • ${eventType}: 2025-01-01T00:00:00Z\n` +
+            "    Client IP: 10.0.0.1\n" +
+            "    Subscription topic ID: 7"
+        );
+      }
+    );
+
     it("formats unrecognized event as JSON", () => {
       const text = formatEmailLogEvent({ foo: "bar" });
       expect(text).toContain("(unrecognized event)");

@@ -60,6 +60,34 @@ describe("updateContact", () => {
     );
   });
 
+  it("updates only the subscription topic preferences", async () => {
+    mockClient.contacts.update.mockResolvedValue({
+      data: {
+        id: "abc-1",
+        email: "alice@example.com",
+        subscription_topics: [
+          { subscription_topic_id: 7, domain_id: 435, status: "unsubscribed" },
+          { subscription_topic_id: 7, domain_id: 436, status: "subscribed" },
+        ],
+      },
+    });
+
+    const result = await updateContact({
+      contact_identifier: "abc-1",
+      subscription_topics: [
+        { subscription_topic_id: 7, domain_id: 435, status: "unsubscribed" },
+      ],
+    });
+
+    expect(mockClient.contacts.update).toHaveBeenCalledWith("abc-1", {
+      subscription_topics: [
+        { subscription_topic_id: 7, domain_id: 435, status: "unsubscribed" },
+      ],
+    });
+    expect(result.content[0].text).toContain('"domain_id": 436');
+    expect(result.isError).toBeUndefined();
+  });
+
   it("surfaces API errors", async () => {
     mockClient.contacts.update.mockRejectedValue(new Error("not found"));
 

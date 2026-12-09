@@ -65,6 +65,35 @@ describe("createContact", () => {
     });
   });
 
+  it("passes subscription topic preferences through and returns them", async () => {
+    const subscriptionTopics = [
+      { subscription_topic_id: 7, domain_id: 435, status: "unsubscribed" },
+    ] as const;
+    mockClient.contacts.create.mockResolvedValue({
+      data: {
+        id: "new-3",
+        email: "carol@example.com",
+        list_ids: [],
+        status: "subscribed",
+        fields: {},
+        subscription_topics: subscriptionTopics,
+      },
+    });
+
+    const result = await createContact({
+      email: "carol@example.com",
+      subscription_topics: [...subscriptionTopics],
+    });
+
+    expect(mockClient.contacts.create).toHaveBeenCalledWith({
+      email: "carol@example.com",
+      subscription_topics: subscriptionTopics,
+    });
+    expect(result.content[0].text).toContain('"subscription_topic_id": 7');
+    expect(result.content[0].text).toContain('"status": "unsubscribed"');
+    expect(result.isError).toBeUndefined();
+  });
+
   it("surfaces API errors", async () => {
     mockClient.contacts.create.mockRejectedValue(
       new Error("email already exists")

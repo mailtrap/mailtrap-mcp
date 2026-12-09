@@ -1,3 +1,5 @@
+import contactSubscriptionTopicsParamSchema from "../../schemas/contactSubscriptionTopics";
+
 const createContactSchema = {
   type: "object",
   properties: {
@@ -22,6 +24,7 @@ const createContactSchema = {
       type: "boolean",
       description: "If true, the contact is created in `unsubscribed` status.",
     },
+    subscription_topics: contactSubscriptionTopicsParamSchema,
   },
   required: ["email"],
   additionalProperties: false,

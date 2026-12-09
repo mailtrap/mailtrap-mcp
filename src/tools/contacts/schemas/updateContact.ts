@@ -1,3 +1,5 @@
+import contactSubscriptionTopicsParamSchema from "../../schemas/contactSubscriptionTopics";
+
 const updateContactSchema = {
   type: "object",
   properties: {
@@ -38,6 +40,7 @@ const updateContactSchema = {
       description:
         "Move the contact to `unsubscribed` (`true`) or `subscribed` (`false`) status.",
     },
+    subscription_topics: contactSubscriptionTopicsParamSchema,
   },
   required: ["contact_identifier"],
   additionalProperties: false,

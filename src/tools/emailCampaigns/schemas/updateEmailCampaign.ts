@@ -104,6 +104,12 @@ const updateEmailCampaignSchema = {
       description:
         "IDs of contact segments to send to. Treated as the full set of included segments.",
     },
+    subscription_topic_id: {
+      type: "integer",
+      minimum: 1,
+      description:
+        "ID of the campaign's subscription topic, as returned by list-subscription-topics. The topic must cover the campaign's domain. A campaign's topic can be changed but not removed. Ignored on an account without Subscription Topics.",
+    },
   },
   required: ["email_campaign_id"],
   additionalProperties: false,
@@ -144,6 +150,7 @@ export const updateEmailCampaignZod = z
       .optional(),
     contact_list_ids: z.array(z.number().int()).optional(),
     contact_segment_ids: z.array(z.number().int()).optional(),
+    subscription_topic_id: z.number().int().min(1).optional(),
   })
   .strict()
   .refine(
