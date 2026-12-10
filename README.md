@@ -26,9 +26,9 @@ Works with Claude Desktop, Claude Code, Cursor, VS Code, and any other MCP-compa
 Before using this MCP server, you need to:
 
 1. [Create a Mailtrap account](https://mailtrap.io/signup)
-2. [Verify your domain](https://mailtrap.io/sending/domains)
-3. Get your API token from [Mailtrap API settings](https://mailtrap.io/api-tokens)
-4. Get your Account ID from [Mailtrap account management](https://mailtrap.io/account-management)
+2. [Verify your domain](https://mailtrap.io/domains)
+3. Get your API token from [Mailtrap API settings](https://mailtrap.io/settings/api-tokens)
+4. Get your Account ID from [Mailtrap account settings](https://mailtrap.io/settings/account)
 5. Install [Node.js](https://nodejs.org) 22 or later, unless you run the [Docker](#docker) image
 
 **Required Environment Variables:**

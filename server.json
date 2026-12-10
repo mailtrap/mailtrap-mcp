@@ -27,14 +27,14 @@
       "environmentVariables": [
         {
           "name": "MAILTRAP_API_TOKEN",
-          "description": "Mailtrap API token from https://mailtrap.io/api-tokens",
+          "description": "Mailtrap API token from https://mailtrap.io/settings/api-tokens",
           "isRequired": true,
           "format": "string",
           "isSecret": true
         },
         {
           "name": "MAILTRAP_ACCOUNT_ID",
-          "description": "Mailtrap account ID from https://mailtrap.io/account-management",
+          "description": "Mailtrap account ID from https://mailtrap.io/settings/account",
           "isRequired": false,
           "format": "string",
           "isSecret": false

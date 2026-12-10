@@ -12,7 +12,7 @@ startCommand:
         type: string
         minLength: 1
         title: Mailtrap API Token
-        description: Mailtrap API token from https://mailtrap.io/api-tokens
+        description: Mailtrap API token from https://mailtrap.io/settings/api-tokens
       mailtrapAccountId:
         type: string
         title: Mailtrap Account ID
