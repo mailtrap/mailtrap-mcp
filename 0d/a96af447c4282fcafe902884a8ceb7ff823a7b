@@ -1,0 +1,58 @@
+CLAUDE.md
+  h_68ae9308e52348 190-198
+README.md
+  h_68ae9308e52348 17,271-277,1103-1146
+manifest.json
+  h_68ae9308e52348 337-356
+src/server.ts
+  h_68ae9308e52348 179-190,1050-1099
+src/tools/contactSegments/__tests__/createContactSegment.test.ts
+  h_68ae9308e52348 1-92
+src/tools/contactSegments/__tests__/deleteContactSegment.test.ts
+  h_68ae9308e52348 1-46
+src/tools/contactSegments/__tests__/getContactSegment.test.ts
+  h_68ae9308e52348 1-57
+src/tools/contactSegments/__tests__/listContactSegments.test.ts
+  h_68ae9308e52348 1-118
+src/tools/contactSegments/__tests__/updateContactSegment.test.ts
+  h_68ae9308e52348 1-94
+src/tools/contactSegments/createContactSegment.ts
+  h_68ae9308e52348 1-41
+src/tools/contactSegments/deleteContactSegment.ts
+  h_68ae9308e52348 1-32
+src/tools/contactSegments/getContactSegment.ts
+  h_68ae9308e52348 1-33
+src/tools/contactSegments/index.ts
+  h_68ae9308e52348 1-23
+src/tools/contactSegments/listContactSegments.ts
+  h_68ae9308e52348 1-57
+src/tools/contactSegments/schemas/conditions.ts
+  h_68ae9308e52348 1-32
+src/tools/contactSegments/schemas/createContactSegment.ts
+  h_68ae9308e52348 1-21
+src/tools/contactSegments/schemas/deleteContactSegment.ts
+  h_68ae9308e52348 1-13
+src/tools/contactSegments/schemas/getContactSegment.ts
+  h_68ae9308e52348 1-13
+src/tools/contactSegments/schemas/listContactSegments.ts
+  h_68ae9308e52348 1-30
+src/tools/contactSegments/schemas/updateContactSegment.ts
+  h_68ae9308e52348 1-26
+src/tools/contactSegments/updateContactSegment.ts
+  h_68ae9308e52348 1-53
+src/tools/contacts/schemas/listContacts.ts
+  h_68ae9308e52348 16
+src/types/mailtrap.ts
+  h_68ae9308e52348 609-672
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0da96af447c4282fcafe902884a8ceb7ff823a7b",
+  "prompts": {},
+  "humans": {
+    "h_68ae9308e52348": {
+      "author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}
