@@ -1,0 +1,30 @@
+CLAUDE.md
+  h_68ae9308e52348 173
+README.md
+  h_68ae9308e52348 264,989-1001
+manifest.json
+  h_68ae9308e52348 293-296
+src/server.ts
+  h_68ae9308e52348 154-155,932-941
+src/tools/contacts/__tests__/listContacts.test.ts
+  h_68ae9308e52348 1-144
+src/tools/contacts/index.ts
+  h_68ae9308e52348 1-2,15-16
+src/tools/contacts/listContacts.ts
+  h_68ae9308e52348 1-51
+src/tools/contacts/schemas/listContacts.ts
+  h_68ae9308e52348 1-55
+src/types/mailtrap.ts
+  h_68ae9308e52348 521-548
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cd7765e1240f06aa22768cdb991266c1ef65f70b",
+  "prompts": {},
+  "humans": {
+    "h_68ae9308e52348": {
+      "author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}
