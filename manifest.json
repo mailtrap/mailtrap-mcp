@@ -604,28 +604,28 @@
     "mailtrap_api_token": {
       "type": "string",
       "title": "Mailtrap API Token",
-      "description": "Your Mailtrap API token for authentication. Get your token at: https://mailtrap.io/api-tokens",
+      "description": "Your Mailtrap API token for authentication. Get your token at: https://mailtrap.io/settings/api-tokens",
       "sensitive": true,
       "required": true
     },
     "default_from_email": {
       "type": "string",
       "title": "Default From Email",
-      "description": "Default sender email address (optional, but required for sending emails). Domain must be verified in Mailtrap: https://mailtrap.io/sending/domains",
+      "description": "Default sender email address (optional, but required for sending emails). Domain must be verified in Mailtrap: https://mailtrap.io/domains",
       "sensitive": false,
       "required": false
     },
     "mailtrap_account_id": {
       "type": "string",
       "title": "Mailtrap Account ID",
-      "description": "Your Mailtrap account ID (optional). Find it at: https://mailtrap.io/account-management, or ask the assistant to run list-accounts.",
+      "description": "Your Mailtrap account ID (optional). Find it at: https://mailtrap.io/settings/account, or ask the assistant to run list-accounts.",
       "sensitive": false,
       "required": false
     },
     "mailtrap_test_inbox_id": {
       "type": "string",
       "title": "Mailtrap Sandbox ID",
-      "description": "Sandbox ID for sandbox mode (optional). Find it at: https://mailtrap.io/inboxes",
+      "description": "Sandbox ID for sandbox mode (optional). Open a sandbox at https://mailtrap.io/sandboxes; its ID is the number in the page address.",
       "sensitive": false,
       "required": false
     }
