@@ -625,7 +625,7 @@
     "mailtrap_test_inbox_id": {
       "type": "string",
       "title": "Mailtrap Sandbox ID",
-      "description": "Sandbox ID for sandbox mode (optional). Find it at: https://mailtrap.io/sandboxes",
+      "description": "Sandbox ID for sandbox mode (optional). Open a sandbox at https://mailtrap.io/sandboxes; its ID is the number in the page address.",
       "sensitive": false,
       "required": false
     }
