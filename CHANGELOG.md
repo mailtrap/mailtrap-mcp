@@ -1,3 +1,14 @@
+## [0.14.0] - 2026-12-09
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Changes
+* Add subscription topic tools and topic fields on campaigns, contacts, imports, suppressions, email logs and webhooks by @Rabsztok in https://github.com/mailtrap/mailtrap-mcp/pull/184
+
+
+**Full Changelog**: https://github.com/mailtrap/mailtrap-mcp/compare/v0.13.2...v0.14.0
+
 ## [0.13.2] - 2026-12-07
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->
