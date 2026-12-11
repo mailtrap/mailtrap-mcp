@@ -291,6 +291,10 @@
       "description": "Permanently delete a webhook."
     },
     {
+      "name": "list-contacts",
+      "description": "List the account's contacts, filtered by list, segment, status, or email."
+    },
+    {
       "name": "get-contact",
       "description": "Get a contact by ID or email address, with list memberships and custom fields."
     },

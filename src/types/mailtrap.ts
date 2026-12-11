@@ -518,6 +518,34 @@ export interface Contact {
   subscription_topics?: ContactSubscriptionTopic[] | null;
 }
 
+/**
+ * Cursor pagination metadata of the contacts list. Unlike `Pagination`, the
+ * tokens are opaque strings; `prev_token` and `prev_url` are always `null`.
+ */
+export interface ContactsPagination {
+  token?: string | null;
+  prev_token?: string | null;
+  next_token?: string | null;
+  first_url?: string;
+  prev_url?: string | null;
+  current_url?: string;
+  next_url?: string | null;
+}
+
+export interface ListContactsRequest {
+  list_id?: number;
+  segment_id?: number;
+  status?: ContactStatus;
+  email?: string;
+  per_page?: number;
+  token?: string;
+}
+
+export interface ListContactsResponse {
+  data: Contact[];
+  pagination?: ContactsPagination;
+}
+
 export interface GetContactRequest {
   contact_identifier: string;
 }

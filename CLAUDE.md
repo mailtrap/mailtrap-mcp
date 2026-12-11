@@ -170,6 +170,7 @@ The tools that act on an existing domain, and the company info tools, take `doma
 
 #### Contacts
 
+- **list-contacts**: List contacts with cursor pagination (`token` = the previous `next_token`, `per_page`); optional `list_id`, `segment_id`, `status` and `email` (substring) filters, AND-combined.
 - **get-contact**: Get a contact by ID or email. Returns list memberships, status, custom fields, `subscription_topics` (absent without topics, `null` when unreadable).
 - **create-contact**: Create a contact. Requires `email`; optional `fields`, `list_ids`, `unsubscribed`, `subscription_topics` (`{ subscription_topic_id, domain_id, status }` entries).
 - **update-contact**: Update a contact by ID or email. `list_ids` replaces; `list_ids_included`/`_excluded` add/remove; `subscription_topics` sets the given topic/domain pairs and keeps the rest.

@@ -261,6 +261,7 @@ Once configured, you can ask agent to send emails and manage templates, for exam
 
 - "Add john.doe@example.com to my newsletter contact list"
 - "Show me all my contact lists"
+- "List the subscribed contacts in my newsletter list"
 - "Create a contact field called 'signup_source' for tracking where contacts came from"
 - "Update the contact john.doe@example.com to set their plan to 'pro'"
 - "Import contacts from this CSV into my onboarding list"
@@ -984,6 +985,19 @@ Permanently delete a webhook by ID. Returns the deleted webhook record.
 **Parameters:**
 
 - `webhook_id` (required): ID of the webhook to delete
+
+### list-contacts
+
+List the account's contacts, one page at a time. Pass the `next_token` of a response as `token` to get the next page; it is `null` on the last page. Filters combine: a contact must match all of them.
+
+**Parameters:**
+
+- `list_id` (optional): Return only contacts in this contact list
+- `segment_id` (optional): Return only contacts that match this contact segment, unsubscribed ones included
+- `status` (optional): `subscribed` or `unsubscribed`
+- `email` (optional): Return only contacts whose email contains this text (case-insensitive)
+- `per_page` (optional): Number of contacts per page. Defaults to `25`, maximum `50`
+- `token` (optional): The `next_token` of the previous response. Omit for the first page
 
 ### get-contact
 
