@@ -14,7 +14,7 @@ Send transactional and bulk email, test messages safely in Email Sandbox, manage
 - **Email testing** — Test messages in Email Sandbox and inspect content, headers, attachments, spam scores, and HTML client compatibility.
 - **Delivery monitoring** — Search email logs, inspect event history, and analyze delivery, bounce, open, click, and spam rates.
 - **Email infrastructure** — Manage domains, DNS verification, webhooks, and suppressions.
-- **Contacts** — Manage contacts, lists, custom fields, and events, with imports and exports.
+- **Contacts** — Manage contacts, lists, segments, custom fields, and events, with imports and exports.
 - **Account management** — Review billing usage and manage access, permissions, API tokens, and sub-accounts.
 
 ## Supported MCP Clients
@@ -261,11 +261,19 @@ Once configured, you can ask agent to send emails and manage templates, for exam
 
 - "Add john.doe@example.com to my newsletter contact list"
 - "Show me all my contact lists"
+- "List the subscribed contacts in my newsletter list"
 - "Create a contact field called 'signup_source' for tracking where contacts came from"
 - "Update the contact john.doe@example.com to set their plan to 'pro'"
 - "Import contacts from this CSV into my onboarding list"
 - "Export all contacts from my newsletter list"
 - "Record a 'trial_started' event for contact john.doe@example.com"
+
+**Contact Segments:**
+
+- "Create a contact segment of contacts whose email ends with @acme.com"
+- "How many subscribed contacts are in my 'Engaged customers' segment?"
+- "List the contacts in segment 12"
+- "Rename segment 12 to 'Acme customers' and keep its conditions"
 
 **Subscription Topics:**
 
@@ -985,6 +993,19 @@ Permanently delete a webhook by ID. Returns the deleted webhook record.
 
 - `webhook_id` (required): ID of the webhook to delete
 
+### list-contacts
+
+List the account's contacts, one page at a time. Pass the `next_token` of a response as `token` to get the next page; it is `null` on the last page. Filters combine: a contact must match all of them.
+
+**Parameters:**
+
+- `list_id` (optional): Return only contacts in this contact list
+- `segment_id` (optional): Return only contacts that match this contact segment, unsubscribed ones included
+- `status` (optional): `subscribed` or `unsubscribed`
+- `email` (optional): Return only contacts whose email contains this text (case-insensitive)
+- `per_page` (optional): Number of contacts per page. Defaults to `25`, maximum `50`
+- `token` (optional): The `next_token` of the previous response. Omit for the first page
+
 ### get-contact
 
 Get a contact by ID or email. Returns the full contact record (list memberships, status, custom fields, and `subscription_topics`: the contact's status per subscription topic and domain, absent without Subscription Topics on the account and `null` when they couldn't be read).
@@ -1078,6 +1099,50 @@ Permanently delete a contact list by ID.
 **Parameters:**
 
 - `list_id` (required): ID of the contact list to delete
+
+### list-contact-segments
+
+List the account's contact segments, with page-token pagination. Each segment comes with its conditions but without contact counts; use `get-contact-segment` for those.
+
+**Parameters:**
+
+- `token` (optional): Page number to retrieve (page-token pagination). Defaults to `1`
+- `per_page` (optional): Number of segments per page. Defaults to `50`, maximum `100`
+
+### get-contact-segment
+
+Get a contact segment by ID, with its conditions and contact counts: `stats.contacts_count` (every matching contact, unsubscribed ones included) and `stats.subscribed_contacts_count`. To list its contacts, use `list-contacts` with `segment_id`.
+
+**Parameters:**
+
+- `segment_id` (required): ID of the contact segment
+
+### create-contact-segment
+
+Create a contact segment.
+
+**Parameters:**
+
+- `name` (required): Name for the segment. Must be unique in the account
+- `conditions` (optional): Groups of `{ name, operator, value }` conditions. A contact matches when it matches every condition of at least one group. Left out, the segment has no conditions. The Contact Segments section of the Mailtrap API docs lists the fields, operators and values; invalid conditions get a 422 that names the group and condition
+
+### update-contact-segment
+
+Update a contact segment's name, its conditions, or both. Fields left out are unchanged.
+
+**Parameters:**
+
+- `segment_id` (required): ID of the contact segment
+- `name` (optional): New name. Must be unique in the account
+- `conditions` (optional): New conditions, as in `create-contact-segment`. Replaces all conditions; `[]` removes them
+
+### delete-contact-segment
+
+Permanently delete a contact segment by ID. Draft campaigns that use it lose it from their audience. Fails with a 422 while a campaign that uses it is scheduled, under review, queued, or sending.
+
+**Parameters:**
+
+- `segment_id` (required): ID of the contact segment to delete
 
 ### list-contact-fields
 
