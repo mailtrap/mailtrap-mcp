@@ -606,6 +606,70 @@ export interface UpdateContactListRequest {
   name: string;
 }
 
+// --- Contact segment types ---
+
+/**
+ * One condition of a contact segment. The Contact Segments section of the
+ * Mailtrap API docs lists the names, operators and values it accepts.
+ */
+export interface ContactSegmentCondition {
+  name: string;
+  operator: string;
+  value?: unknown;
+}
+
+/**
+ * Groups of conditions. A contact matches when it matches every condition of
+ * at least one group.
+ */
+export type ContactSegmentConditions = ContactSegmentCondition[][];
+
+export interface ContactSegment {
+  id: number;
+  name: string;
+  conditions: ContactSegmentConditions;
+  created_at: string;
+  updated_at: string;
+}
+
+/** A contact segment with its contact counts, as get-contact-segment returns it. */
+export interface ContactSegmentWithStats extends ContactSegment {
+  stats: {
+    /** Contacts that match the conditions, unsubscribed ones included. */
+    contacts_count: number;
+    subscribed_contacts_count: number;
+  };
+}
+
+export interface ContactSegmentListResponse {
+  data: ContactSegment[];
+  pagination?: Pagination;
+}
+
+export interface ListContactSegmentsRequest {
+  token?: number;
+  per_page?: number;
+}
+
+export interface GetContactSegmentRequest {
+  segment_id: number;
+}
+
+export interface DeleteContactSegmentRequest {
+  segment_id: number;
+}
+
+export interface CreateContactSegmentRequest {
+  name: string;
+  conditions?: ContactSegmentConditions;
+}
+
+export interface UpdateContactSegmentRequest {
+  segment_id: number;
+  name?: string;
+  conditions?: ContactSegmentConditions;
+}
+
 // --- Contact field types ---
 
 export type ContactFieldDataType = "text" | "number" | "boolean" | "date";

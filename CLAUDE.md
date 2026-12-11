@@ -187,6 +187,15 @@ The tools that act on an existing domain, and the company info tools, take `doma
 - **delete-contact-list**: Permanently delete a contact list by ID.
 
 
+#### Contact Segments
+
+- **list-contact-segments**: List segments with page-token pagination (`token`, `per_page`); conditions included, contact counts not.
+- **get-contact-segment**: Get a segment by ID with `stats` (`contacts_count`, `subscribed_contacts_count`).
+- **create-contact-segment**: Create a segment. Requires `name`; optional `conditions` (groups of `{ name, operator, value }`, sent as given; the API validates them).
+- **update-contact-segment**: Update `name` and/or `conditions`; keys left out are not sent. `conditions: []` removes all conditions.
+- **delete-contact-segment**: Permanently delete a segment by ID (422 while a campaign that uses it is scheduled or sending).
+
+
 #### Contact Fields
 
 - **list-contact-fields**: List all contact field definitions for the account.

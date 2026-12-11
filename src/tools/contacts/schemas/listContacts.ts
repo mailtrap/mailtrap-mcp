@@ -13,7 +13,7 @@ const listContactsSchema = {
       type: "integer",
       minimum: 1,
       description:
-        "Return only contacts that match this contact segment, unsubscribed ones included.",
+        "Return only contacts that match this contact segment, unsubscribed ones included. Segment IDs come from list-contact-segments.",
     },
     status: {
       type: "string",
