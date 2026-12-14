@@ -1,6 +1,8 @@
 ![TypeScript](https://img.shields.io/npm/types/mailtrap?logo=typescript&logoColor=white&label=%20)
 [![test](https://github.com/mailtrap/mailtrap-mcp/actions/workflows/main.yml/badge.svg)](https://github.com/mailtrap/mailtrap-mcp/actions/workflows/main.yml)
 [![NPM](https://shields.io/npm/v/mcp-mailtrap?logo=npm&logoColor=white)](https://www.npmjs.com/package/mcp-mailtrap)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mailtrap-mailtrap-mcp-34dcb914/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mailtrap-mailtrap-mcp-34dcb914)
+
 
 # Official Mailtrap MCP Server
 
