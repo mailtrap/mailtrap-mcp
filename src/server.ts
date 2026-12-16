@@ -151,6 +151,8 @@ import {
   deleteWebhookSchema,
 } from "./tools/webhooks";
 import {
+  listContacts,
+  listContactsSchema,
   getContact,
   getContactSchema,
   createContact,
@@ -174,6 +176,18 @@ import {
   deleteContactList,
   deleteContactListSchema,
 } from "./tools/contactLists";
+import {
+  listContactSegments,
+  listContactSegmentsSchema,
+  getContactSegment,
+  getContactSegmentSchema,
+  createContactSegment,
+  createContactSegmentSchema,
+  updateContactSegment,
+  updateContactSegmentSchema,
+  deleteContactSegment,
+  deleteContactSegmentSchema,
+} from "./tools/contactSegments";
 import {
   listContactFields,
   listContactFieldsSchema,
@@ -928,6 +942,16 @@ const tools = [
     },
   },
   {
+    name: "list-contacts",
+    description:
+      "List the account's contacts, one page at a time: pass the `next_token` of a response as `token` to get the next page. Optionally filter by `list_id`, `segment_id`, `status`, or `email` (substring); a contact must match every filter.",
+    inputSchema: listContactsSchema,
+    handler: listContacts,
+    annotations: {
+      readOnlyHint: true,
+    },
+  },
+  {
     name: "get-contact",
     description:
       "Get a contact by ID or email address. Returns the full contact record including list memberships, status, custom fields, and `subscription_topics` (its topic preferences per domain; absent without Subscription Topics on the account, `null` when they couldn't be read).",
@@ -1019,6 +1043,56 @@ const tools = [
     description: "Permanently delete a contact list by ID.",
     inputSchema: deleteContactListSchema,
     handler: deleteContactList,
+    annotations: {
+      destructiveHint: true,
+    },
+  },
+  {
+    name: "list-contact-segments",
+    description:
+      "List the account's contact segments with page-token pagination (`token`, `per_page`). Each segment comes with its conditions but without contact counts; get-contact-segment has those.",
+    inputSchema: listContactSegmentsSchema,
+    handler: listContactSegments,
+    annotations: {
+      readOnlyHint: true,
+    },
+  },
+  {
+    name: "get-contact-segment",
+    description:
+      "Get a contact segment by ID, with its conditions and contact counts (`stats`). To list its contacts, use list-contacts with `segment_id`.",
+    inputSchema: getContactSegmentSchema,
+    handler: getContactSegment,
+    annotations: {
+      readOnlyHint: true,
+    },
+  },
+  {
+    name: "create-contact-segment",
+    description:
+      "Create a contact segment from a `name` and optional `conditions` that select its contacts.",
+    inputSchema: createContactSegmentSchema,
+    handler: createContactSegment,
+    annotations: {
+      destructiveHint: false,
+    },
+  },
+  {
+    name: "update-contact-segment",
+    description:
+      "Update a contact segment's `name`, `conditions`, or both; fields left out are unchanged. `conditions` replaces all conditions, and `[]` removes them.",
+    inputSchema: updateContactSegmentSchema,
+    handler: updateContactSegment,
+    annotations: {
+      destructiveHint: true,
+    },
+  },
+  {
+    name: "delete-contact-segment",
+    description:
+      "Permanently delete a contact segment by ID. Fails while a campaign that uses it is scheduled, under review, queued, or sending.",
+    inputSchema: deleteContactSegmentSchema,
+    handler: deleteContactSegment,
     annotations: {
       destructiveHint: true,
     },
