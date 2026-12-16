@@ -1,3 +1,16 @@
+## [0.14.1] - 2026-12-16
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Changes
+* Fix broken Mailtrap links in connector setup by @pihol in https://github.com/mailtrap/mailtrap-mcp/pull/186
+### Dependencies
+* chore(deps-dev): bump @modelcontextprotocol/inspector from 2.16.0 to 2.17.0 in the minor-and-patch group across 1 directory by @dependabot[bot] in https://github.com/mailtrap/mailtrap-mcp/pull/187
+
+
+**Full Changelog**: https://github.com/mailtrap/mailtrap-mcp/compare/v0.14.0...v0.14.1
+
 ## [0.14.0] - 2026-12-09
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->
