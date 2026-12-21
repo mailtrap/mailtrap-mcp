@@ -76,6 +76,37 @@ describe("updateContactSegment", () => {
     });
   });
 
+  it("sends a condition with an unknown key as given, for the API to refuse", async () => {
+    const conditions = [
+      [{ name: "email", operator: "equal", value: "a@b.c", typo: 1 }],
+    ];
+    mockClient.contactSegments.update.mockResolvedValue({
+      data: { id: 12, name: "Acme customers", conditions: [] },
+    });
+
+    await updateContactSegment({ segment_id: 12, conditions });
+
+    expect(mockClient.contactSegments.update.mock.calls[0][1]).toStrictEqual({
+      conditions,
+    });
+  });
+
+  it.each([
+    [{ segment_id: 12 }, "Provide at least one field to update."],
+    [{ segment_id: 12, conditions: null }, "conditions"],
+    [{ segment_id: 12, name: 5 }, "name"],
+    [{ segment_id: 12, segmentName: "x" }, "segmentName"],
+    [{ name: "Acme customers" }, "segment_id"],
+    [undefined, "segment_id"],
+  ])("rejects invalid input %p", async (input, expected) => {
+    const result = await updateContactSegment(input);
+
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain("Invalid input");
+    expect(result.content[0].text).toContain(expected);
+    expect(mockClient.contactSegments.update).not.toHaveBeenCalled();
+  });
+
   it("surfaces API errors", async () => {
     mockClient.contactSegments.update.mockRejectedValue(
       new Error("has already been taken")

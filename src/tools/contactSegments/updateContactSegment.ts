@@ -8,18 +8,30 @@ import {
   buildSuccessResponse,
   ToolResponse,
 } from "../utils/responses";
+import { updateContactSegmentZod } from "./schemas/updateContactSegment";
 
 type UpdateContactSegmentParams = Omit<
   UpdateContactSegmentRequest,
   "segment_id"
 >;
 
-async function updateContactSegment({
-  segment_id,
-  name,
-  conditions,
-}: UpdateContactSegmentRequest): Promise<ToolResponse> {
+async function updateContactSegment(raw: unknown): Promise<ToolResponse> {
   try {
+    const parsed = updateContactSegmentZod.safeParse(raw ?? {});
+    if (!parsed.success) {
+      const msg = parsed.error.issues
+        .map((e) => `${e.path.join(".")}: ${e.message}`)
+        .join("; ");
+      return {
+        content: [{ type: "text", text: `Invalid input: ${msg}` }],
+        isError: true,
+      };
+    }
+
+    // The parsed data has only the keys the caller gave, so a key left out
+    // stays as it is.
+    const { segment_id: segmentId, ...params } = parsed.data;
+
     const mailtrap = requireClient("contact segments");
 
     // TODO: drop the cast after bumping mailtrap to the release that ships contactSegments.update
@@ -32,17 +44,10 @@ async function updateContactSegment({
       };
     };
 
-    // Send only the keys the caller gave: a key left out stays as it is, and
-    // the API refuses `"conditions": null`.
-    const params: UpdateContactSegmentParams = {};
-    if (name !== undefined) {
-      params.name = name;
-    }
-    if (conditions !== undefined) {
-      params.conditions = conditions;
-    }
-
-    const response = await contactSegments.update(segment_id, params);
+    const response = await contactSegments.update(
+      segmentId,
+      params as UpdateContactSegmentParams
+    );
 
     return buildSuccessResponse(JSON.stringify(response.data, null, 2));
   } catch (error) {
