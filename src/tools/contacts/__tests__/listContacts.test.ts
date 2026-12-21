@@ -121,6 +121,22 @@ describe("listContacts", () => {
     expect(result.content[0].text).toBe("No contacts found.");
   });
 
+  it("says there are no more contacts when a later page is empty", async () => {
+    mockClient.contacts.getList.mockResolvedValue({
+      data: [],
+      pagination: { token: "WzE3NDI5MDY5OTkxMjNd", next_token: null },
+    });
+
+    const result = await listContacts({
+      per_page: 1,
+      token: "WzE3NDI5MDY5OTkxMjNd",
+    });
+
+    expect(result.content[0].text).toBe(
+      "No more contacts: the previous page was the last one."
+    );
+  });
+
   it("handles a null response", async () => {
     mockClient.contacts.getList.mockResolvedValue(null);
 

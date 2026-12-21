@@ -525,6 +525,11 @@ export interface Contact {
 export interface ContactsPagination {
   token?: string | null;
   prev_token?: string | null;
+  /**
+   * Cursor of the next page, or `null` when a page comes back with fewer
+   * contacts than `per_page`. A full page always gets a cursor, so the page
+   * after it can be empty.
+   */
   next_token?: string | null;
   first_url?: string;
   prev_url?: string | null;

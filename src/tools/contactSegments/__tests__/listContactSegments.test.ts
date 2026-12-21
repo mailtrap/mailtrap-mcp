@@ -95,6 +95,17 @@ describe("listContactSegments", () => {
     );
   });
 
+  it("names the page when a page past the last one is empty", async () => {
+    mockClient.contactSegments.getList.mockResolvedValue({
+      data: [],
+      pagination: { token: 3, prev_token: 2, next_token: null },
+    });
+
+    const result = await listContactSegments({ token: 3 });
+
+    expect(result.content[0].text).toBe("No contact segments on page 3.");
+  });
+
   it("handles a null response", async () => {
     mockClient.contactSegments.getList.mockResolvedValue(null);
 

@@ -44,7 +44,9 @@ async function listContactSegments(raw: unknown): Promise<ToolResponse> {
 
     if (segments.length === 0) {
       return buildSuccessResponse(
-        "No contact segments in your Mailtrap account."
+        params.token != null && params.token > 1
+          ? `No contact segments on page ${params.token}.`
+          : "No contact segments in your Mailtrap account."
       );
     }
 

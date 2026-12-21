@@ -995,7 +995,7 @@ Permanently delete a webhook by ID. Returns the deleted webhook record.
 
 ### list-contacts
 
-List the account's contacts, one page at a time. Pass the `next_token` of a response as `token` to get the next page; it is `null` on the last page. Filters combine: a contact must match all of them.
+List the account's contacts, one page at a time. Pass the `next_token` of a response as `token` to get the next page. `next_token` is `null` when a page comes back with fewer contacts than `per_page`; a full page always gets one, so the page after it can be empty. Filters combine: a contact must match all of them.
 
 **Parameters:**
 

@@ -38,8 +38,13 @@ async function listContacts(raw: unknown): Promise<ToolResponse> {
 
     const items = response?.data ?? [];
 
+    // A full page always gets a next_token, so the page after it can be empty.
     if (items.length === 0) {
-      return buildSuccessResponse("No contacts found.");
+      return buildSuccessResponse(
+        params.token != null
+          ? "No more contacts: the previous page was the last one."
+          : "No contacts found."
+      );
     }
 
     return buildSuccessResponse(JSON.stringify(response, null, 2));

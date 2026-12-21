@@ -944,7 +944,7 @@ const tools = [
   {
     name: "list-contacts",
     description:
-      "List the account's contacts, one page at a time: pass the `next_token` of a response as `token` to get the next page. Optionally filter by `list_id`, `segment_id`, `status`, or `email` (substring); a contact must match every filter.",
+      "List the account's contacts, one page at a time: pass the `next_token` of a response as `token` to get the next page. A full page always comes with a `next_token`, so the page after it can be empty. Optionally filter by `list_id`, `segment_id`, `status`, or `email` (substring); a contact must match every filter.",
     inputSchema: listContactsSchema,
     handler: listContacts,
     annotations: {
