@@ -74,6 +74,38 @@ describe("createContactSegment", () => {
     });
   });
 
+  it("sends a condition with an unknown key as given, for the API to refuse", async () => {
+    const withTypo = [
+      [{ name: "email", operator: "equal", value: "a@b.c", typo: 1 }],
+    ];
+    mockClient.contactSegments.create.mockResolvedValue({
+      data: { id: 12, name: "Acme", conditions: [] },
+    });
+
+    await createContactSegment({ name: "Acme", conditions: withTypo });
+
+    expect(mockClient.contactSegments.create).toHaveBeenCalledWith({
+      name: "Acme",
+      conditions: withTypo,
+    });
+  });
+
+  it.each([
+    [{}, "name"],
+    [undefined, "name"],
+    [{ name: 5 }, "name"],
+    [{ name: "Acme", conditions: null }, "conditions"],
+    [{ name: "Acme", conditions: "email ends with @acme.com" }, "conditions"],
+    [{ name: "Acme", segment_id: 12 }, "segment_id"],
+  ])("rejects invalid input %p", async (input, expected) => {
+    const result = await createContactSegment(input);
+
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain("Invalid input");
+    expect(result.content[0].text).toContain(expected);
+    expect(mockClient.contactSegments.create).not.toHaveBeenCalled();
+  });
+
   it("surfaces API errors", async () => {
     mockClient.contactSegments.create.mockRejectedValue(
       new Error("conditions: group 1, condition 1: unknown operator")

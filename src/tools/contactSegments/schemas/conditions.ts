@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 /**
  * A contact segment's conditions: groups of `{ name, operator, value }`. Not
  * checked here: the API answers 422 and says which group and condition is wrong.
@@ -45,5 +47,11 @@ const contactSegmentConditionsParamSchema = {
     },
   },
 };
+
+/**
+ * Only the outer list is checked here. The API checks every group and
+ * condition and says which one is wrong, so they are sent as given.
+ */
+export const contactSegmentConditionsZod = z.array(z.unknown());
 
 export default contactSegmentConditionsParamSchema;

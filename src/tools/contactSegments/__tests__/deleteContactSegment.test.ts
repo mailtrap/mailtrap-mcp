@@ -29,6 +29,20 @@ describe("deleteContactSegment", () => {
     expect(result.isError).toBeUndefined();
   });
 
+  it.each([
+    [{}, "segment_id"],
+    [undefined, "segment_id"],
+    [{ segment_id: "12" }, "segment_id"],
+    [{ segment_id: 12, id: 12 }, "id"],
+  ])("rejects invalid input %p", async (input, expected) => {
+    const result = await deleteContactSegment(input);
+
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain("Invalid input");
+    expect(result.content[0].text).toContain(expected);
+    expect(mockClient.contactSegments.delete).not.toHaveBeenCalled();
+  });
+
   it("surfaces API errors", async () => {
     mockClient.contactSegments.delete.mockRejectedValue(
       new Error(

@@ -656,14 +656,6 @@ export interface ListContactSegmentsRequest {
   per_page?: number;
 }
 
-export interface GetContactSegmentRequest {
-  segment_id: number;
-}
-
-export interface DeleteContactSegmentRequest {
-  segment_id: number;
-}
-
 export interface CreateContactSegmentRequest {
   name: string;
   conditions?: ContactSegmentConditions;

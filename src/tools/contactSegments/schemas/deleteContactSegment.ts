@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 const deleteContactSegmentSchema = {
   type: "object",
   properties: {
@@ -9,5 +11,11 @@ const deleteContactSegmentSchema = {
   required: ["segment_id"],
   additionalProperties: false,
 };
+
+export const deleteContactSegmentZod = z
+  .object({
+    segment_id: z.number(),
+  })
+  .strict();
 
 export default deleteContactSegmentSchema;

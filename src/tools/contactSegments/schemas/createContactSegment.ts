@@ -1,4 +1,8 @@
-import contactSegmentConditionsParamSchema from "./conditions";
+import { z } from "zod";
+
+import contactSegmentConditionsParamSchema, {
+  contactSegmentConditionsZod,
+} from "./conditions";
 
 const createContactSegmentSchema = {
   type: "object",
@@ -17,5 +21,12 @@ const createContactSegmentSchema = {
   required: ["name"],
   additionalProperties: false,
 };
+
+export const createContactSegmentZod = z
+  .object({
+    name: z.string(),
+    conditions: contactSegmentConditionsZod.optional(),
+  })
+  .strict();
 
 export default createContactSegmentSchema;

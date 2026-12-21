@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 const getContactSegmentSchema = {
   type: "object",
   properties: {
@@ -9,5 +11,11 @@ const getContactSegmentSchema = {
   required: ["segment_id"],
   additionalProperties: false,
 };
+
+export const getContactSegmentZod = z
+  .object({
+    segment_id: z.number(),
+  })
+  .strict();
 
 export default getContactSegmentSchema;

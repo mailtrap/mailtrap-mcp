@@ -1,6 +1,8 @@
 import { z } from "zod";
 
-import contactSegmentConditionsParamSchema from "./conditions";
+import contactSegmentConditionsParamSchema, {
+  contactSegmentConditionsZod,
+} from "./conditions";
 
 const updateContactSegmentSchema = {
   type: "object",
@@ -30,9 +32,7 @@ export const updateContactSegmentZod = z
   .object({
     segment_id: z.number(),
     name: z.string().optional(),
-    // Only the outer list is checked here. The API checks every group and
-    // condition and says which one is wrong, so they are sent as given.
-    conditions: z.array(z.unknown()).optional(),
+    conditions: contactSegmentConditionsZod.optional(),
   })
   .strict()
   .refine(
