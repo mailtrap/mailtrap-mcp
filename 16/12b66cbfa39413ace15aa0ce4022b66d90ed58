@@ -1,0 +1,31 @@
+README.md
+  s_54da69cf09edbc::t_f16b022102f435 998
+src/server.ts
+  s_54da69cf09edbc::t_1c524cf9161621 947
+src/tools/contactSegments/__tests__/listContactSegments.test.ts
+  s_54da69cf09edbc::t_6cefd02deaad89 98-108
+src/tools/contactSegments/listContactSegments.ts
+  s_54da69cf09edbc::t_69c0021078d6bd 47-49
+src/tools/contacts/__tests__/listContacts.test.ts
+  s_54da69cf09edbc::t_6625760763f620 124-139
+src/tools/contacts/listContacts.ts
+  s_54da69cf09edbc::t_0361c4bb8b9a6a 41,43-47
+src/types/mailtrap.ts
+  s_54da69cf09edbc::t_d3e7fc9a952e4f 528-532
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1612b66cbfa39413ace15aa0ce4022b66d90ed58",
+  "prompts": {},
+  "sessions": {
+    "s_54da69cf09edbc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73c6366e-815d-429e-a108-a3b90336d8b8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}
