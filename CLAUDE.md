@@ -170,6 +170,7 @@ The tools that act on an existing domain, and the company info tools, take `doma
 
 #### Contacts
 
+- **list-contacts**: List contacts with cursor pagination (`token` = the previous `next_token`, `per_page`); optional `list_id`, `segment_id`, `status` and `email` (substring) filters, AND-combined.
 - **get-contact**: Get a contact by ID or email. Returns list memberships, status, custom fields, `subscription_topics` (absent without topics, `null` when unreadable).
 - **create-contact**: Create a contact. Requires `email`; optional `fields`, `list_ids`, `unsubscribed`, `subscription_topics` (`{ subscription_topic_id, domain_id, status }` entries).
 - **update-contact**: Update a contact by ID or email. `list_ids` replaces; `list_ids_included`/`_excluded` add/remove; `subscription_topics` sets the given topic/domain pairs and keeps the rest.
@@ -184,6 +185,15 @@ The tools that act on an existing domain, and the company info tools, take `doma
 - **create-contact-list**: Create a new contact list (requires `name`).
 - **update-contact-list**: Rename an existing contact list.
 - **delete-contact-list**: Permanently delete a contact list by ID.
+
+
+#### Contact Segments
+
+- **list-contact-segments**: List segments with page-token pagination (`token`, `per_page`); conditions included, contact counts not.
+- **get-contact-segment**: Get a segment by ID with `stats` (`contacts_count`, `subscribed_contacts_count`).
+- **create-contact-segment**: Create a segment. Requires `name`; optional `conditions` (groups of `{ name, operator, value }`, sent as given; the API validates them).
+- **update-contact-segment**: Update `name` and/or `conditions`; keys left out are not sent. `conditions: []` removes all conditions.
+- **delete-contact-segment**: Permanently delete a segment by ID (422 while a campaign that uses it is scheduled or sending).
 
 
 #### Contact Fields
