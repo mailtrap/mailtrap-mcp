@@ -1138,7 +1138,7 @@ Update a contact segment's name, its conditions, or both. Fields left out are un
 
 ### delete-contact-segment
 
-Permanently delete a contact segment by ID. Draft campaigns that use it lose it from their audience. Fails with a 422 while a campaign that uses it is scheduled, under review, queued, or sending.
+Permanently delete a contact segment by ID. Draft campaigns that use it lose it from their audience: if a draft excludes this segment, its contacts are no longer excluded from that campaign. Fails with a 422 while a campaign that uses it is scheduled, under review, queued, or sending.
 
 **Parameters:**
 

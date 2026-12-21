@@ -1090,7 +1090,7 @@ const tools = [
   {
     name: "delete-contact-segment",
     description:
-      "Permanently delete a contact segment by ID. Fails while a campaign that uses it is scheduled, under review, queued, or sending.",
+      "Permanently delete a contact segment by ID. Draft campaigns lose it from their audience: if a draft excludes this segment, its contacts are no longer excluded from that campaign. Fails while a campaign that uses it is scheduled, under review, queued, or sending.",
     inputSchema: deleteContactSegmentSchema,
     handler: deleteContactSegment,
     annotations: {
