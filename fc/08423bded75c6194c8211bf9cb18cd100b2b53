@@ -1,0 +1,39 @@
+src/tools/contactSegments/__tests__/createContactSegment.test.ts
+  s_54da69cf09edbc::t_1b7b4690da160a 77-108
+src/tools/contactSegments/__tests__/deleteContactSegment.test.ts
+  s_54da69cf09edbc::t_7592d2fc21eb71 32-45
+src/tools/contactSegments/__tests__/getContactSegment.test.ts
+  s_54da69cf09edbc::t_4f81056a58bfd7 47-60
+src/tools/contactSegments/createContactSegment.ts
+  s_54da69cf09edbc::t_ee7420a5f57312 11,13,15-25,37-40
+src/tools/contactSegments/deleteContactSegment.ts
+  s_54da69cf09edbc::t_e256b78e08da8b 7,9,11-23,33,36
+src/tools/contactSegments/getContactSegment.ts
+  s_54da69cf09edbc::t_b0bc9d819cb452 2,8,10,12-24,34
+src/tools/contactSegments/schemas/conditions.ts
+  s_54da69cf09edbc::t_a97b4479772a04 1-2,51-56
+src/tools/contactSegments/schemas/createContactSegment.ts
+  s_54da69cf09edbc::t_cc407fe4b72cd2 1-5,25-31
+src/tools/contactSegments/schemas/deleteContactSegment.ts
+  s_54da69cf09edbc::t_9ec34c6adc2706 1-2,15-20
+src/tools/contactSegments/schemas/getContactSegment.ts
+  s_54da69cf09edbc::t_2da2ebb1385952 1-2,15-20
+src/tools/contactSegments/schemas/updateContactSegment.ts
+  s_54da69cf09edbc::t_152fc8c0411ec1 3-5,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fc08423bded75c6194c8211bf9cb18cd100b2b53",
+  "prompts": {},
+  "sessions": {
+    "s_54da69cf09edbc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73c6366e-815d-429e-a108-a3b90336d8b8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}
