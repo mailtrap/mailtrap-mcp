@@ -15,7 +15,7 @@ const updateContactSegmentSchema = {
     conditions: {
       ...contactSegmentConditionsParamSchema,
       description:
-        "Replaces all conditions; an empty array removes them. Groups of `{ name, operator, value }` conditions: a contact matches when it matches every condition of at least one group. See the Contact Segments section of the Mailtrap API docs for the fields, operators and values.",
+        "Replaces all conditions; an empty array removes them. Groups of `{ name, operator, value }` conditions: a contact matches when it matches every condition of at least one group.",
     },
   },
   required: ["segment_id"],
