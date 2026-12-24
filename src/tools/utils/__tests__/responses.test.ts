@@ -1,4 +1,8 @@
-import { buildErrorResponse, buildSuccessResponse } from "../responses";
+import {
+  buildErrorResponse,
+  buildSendErrorResponse,
+  buildSuccessResponse,
+} from "../responses";
 
 describe("buildSuccessResponse", () => {
   it("wraps text into a single content item", () => {
@@ -67,5 +71,104 @@ describe("buildErrorResponse", () => {
     expect(result.content[0].text).toBe(
       "Failed to list sandboxes: network down"
     );
+  });
+});
+
+describe("buildSendErrorResponse", () => {
+  const sdkError = (message: string, cause: Record<string, unknown>) =>
+    new Error(message, { cause: { isAxiosError: true, ...cause } });
+
+  it("reports an unknown outcome when the request timed out", () => {
+    const result = buildSendErrorResponse(
+      "send email",
+      sdkError("timeout of 10000ms exceeded", { code: "ECONNABORTED" })
+    );
+
+    expect(result).toEqual({
+      content: [
+        {
+          type: "text",
+          text: "Unknown outcome for send email: timeout of 10000ms exceeded. No response was received, so the request may have gone through. Check list-email-logs before retrying, because a retry sends again; if you cannot check, ask the user before retrying.",
+        },
+      ],
+      isError: true,
+    });
+  });
+
+  it("reports an unknown outcome when the connection dropped", () => {
+    const result = buildSendErrorResponse(
+      "send email",
+      sdkError("socket hang up", { code: "ECONNRESET" })
+    );
+
+    expect(result.content[0].text).toContain(
+      "Unknown outcome for send email: socket hang up."
+    );
+  });
+
+  it.each([
+    ["has a code that is not listed", { code: "ERR_NETWORK" }],
+    ["has no code", {}],
+  ])("reports an unknown outcome when the error %s", (_, cause) => {
+    const result = buildSendErrorResponse(
+      "send email",
+      sdkError("Network Error", cause)
+    );
+
+    expect(result.content[0].text).toContain(
+      "Unknown outcome for send email: Network Error."
+    );
+  });
+
+  it("reports a failure when the cause is not an axios error", () => {
+    const result = buildSendErrorResponse(
+      "send email",
+      new Error("boom", { cause: { code: "ECONNABORTED" } })
+    );
+
+    expect(result.content[0].text).toBe("Failed to send email: boom");
+  });
+
+  it.each(["ECONNREFUSED", "ENOTFOUND", "EAI_AGAIN"])(
+    "reports a failure when the request never connected (%s)",
+    (code) => {
+      const result = buildSendErrorResponse(
+        "send email",
+        sdkError("connect failed", { code })
+      );
+
+      expect(result.content[0].text).toBe(
+        "Failed to send email: connect failed"
+      );
+    }
+  );
+
+  it("reports a failure when Mailtrap responded with an error", () => {
+    const result = buildSendErrorResponse(
+      "send email",
+      sdkError("Unauthorized", {
+        code: "ERR_BAD_REQUEST",
+        response: { status: 401 },
+      })
+    );
+
+    expect(result.content[0].text).toBe("Failed to send email: Unauthorized");
+  });
+
+  it("reports a failure for errors raised before the request", () => {
+    const result = buildSendErrorResponse(
+      "send email",
+      new Error("Either HTML or TEXT body is required")
+    );
+
+    expect(result).toEqual({
+      content: [
+        {
+          type: "text",
+          text: "Failed to send email: Either HTML or TEXT body is required",
+        },
+      ],
+      isError: true,
+    });
   });
 });

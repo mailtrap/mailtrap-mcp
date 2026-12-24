@@ -2,7 +2,7 @@ import { requireClient } from "../../client";
 import { BatchSendEmailToolRequest } from "../../types/mailtrap";
 import buildBatchPayload from "./buildBatchPayload";
 import {
-  buildErrorResponse,
+  buildSendErrorResponse,
   buildSuccessResponse,
   ToolResponse,
 } from "../utils/responses";
@@ -23,7 +23,7 @@ async function batchSendTransactionalEmail(
 
     return buildSuccessResponse(JSON.stringify(response, null, 2));
   } catch (error) {
-    return buildErrorResponse("batch send transactional email", error);
+    return buildSendErrorResponse("batch send transactional email", error);
   }
 }
 

@@ -68,4 +68,22 @@ describe("batchSendBulkEmail", () => {
       "Failed to batch send bulk email: bulk rate limited"
     );
   });
+
+  it("reports an unknown outcome when the API does not respond", async () => {
+    mockClient.batchSend.mockRejectedValue(
+      new Error("timeout of 10000ms exceeded", {
+        cause: { isAxiosError: true, code: "ECONNABORTED" },
+      })
+    );
+
+    const result = await batchSendBulkEmail({
+      base: { from: "sender@example.com", subject: "Hi", text: "x" },
+      requests: [{ to: "alice@example.com" }],
+    });
+
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain(
+      "Unknown outcome for batch send bulk email: timeout of 10000ms exceeded."
+    );
+  });
 });

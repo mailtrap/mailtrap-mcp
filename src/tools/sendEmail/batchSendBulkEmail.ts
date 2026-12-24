@@ -2,7 +2,7 @@ import { getBulkClient } from "../../client";
 import { BatchSendEmailToolRequest } from "../../types/mailtrap";
 import buildBatchPayload from "./buildBatchPayload";
 import {
-  buildErrorResponse,
+  buildSendErrorResponse,
   buildSuccessResponse,
   ToolResponse,
 } from "../utils/responses";
@@ -21,7 +21,7 @@ async function batchSendBulkEmail(
 
     return buildSuccessResponse(JSON.stringify(response, null, 2));
   } catch (error) {
-    return buildErrorResponse("batch send bulk email", error);
+    return buildSendErrorResponse("batch send bulk email", error);
   }
 }
 
