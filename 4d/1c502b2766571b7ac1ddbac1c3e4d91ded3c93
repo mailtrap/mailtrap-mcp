@@ -1,0 +1,41 @@
+src/tools/sendEmail/batchSendBulkEmail.ts
+  s_e1b7a7dbc541b2::t_c99349310dca60 5,24
+src/tools/sendEmail/batchSendTransactionalEmail.ts
+  s_e1b7a7dbc541b2::t_c51f025d2f26c5 5,26
+README.md
+  s_e1b7a7dbc541b2::t_53e7c38a6209b3 333-334,352-353,373-374
+src/tools/utils/responses.ts
+  s_e1b7a7dbc541b2::t_bb41570444ccca 63
+  s_e1b7a7dbc541b2::t_b8a3cebb2af3d1 22-62,64-68
+src/tools/sendEmail/__tests__/sendEmail.test.ts
+  s_e1b7a7dbc541b2::t_3cd5167285dd97 406-420
+src/tools/sendEmail/__tests__/batchSendBulkEmail.test.ts
+  s_e1b7a7dbc541b2::t_d89a055f1dcba8 71-88
+src/tools/sendEmail/sendEmail.ts
+  s_e1b7a7dbc541b2::t_1454603c56e61f 10,112
+src/server.ts
+  s_e1b7a7dbc541b2::t_3bd610ecc71e36 321,326,332,337,343,348
+src/tools/sendEmail/__tests__/batchSendTransactionalEmail.test.ts
+  s_e1b7a7dbc541b2::t_9154d4011af9f6 225-242
+src/tools/utils/__tests__/responses.test.ts
+  s_e1b7a7dbc541b2::t_fc5e25db393774 109-131
+  s_e1b7a7dbc541b2::t_81ac6947f266f7 91
+  s_e1b7a7dbc541b2::t_183fabbb1536f8 1-5,76-90,92-107,132-174
+  s_e1b7a7dbc541b2::t_9333bd5ebd5475 108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4d1c502b2766571b7ac1ddbac1c3e4d91ded3c93",
+  "prompts": {},
+  "sessions": {
+    "s_e1b7a7dbc541b2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "abebd6ca-5495-4286-9427-7a9438465cf3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": null
+    }
+  }
+}
