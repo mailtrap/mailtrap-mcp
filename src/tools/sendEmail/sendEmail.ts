@@ -7,7 +7,7 @@ import {
 } from "../../utils/mailtrapAddresses";
 
 import { requireClient } from "../../client";
-import { buildErrorResponse } from "../utils/responses";
+import { buildSendErrorResponse } from "../utils/responses";
 
 const { DEFAULT_FROM_EMAIL } = process.env;
 
@@ -109,7 +109,7 @@ async function sendEmail({
       ],
     };
   } catch (error) {
-    return buildErrorResponse("send email", error);
+    return buildSendErrorResponse("send email", error);
   }
 }
 

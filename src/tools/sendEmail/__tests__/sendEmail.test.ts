@@ -403,6 +403,21 @@ describe("sendEmail", () => {
         isError: true,
       });
     });
+
+    it("should report an unknown outcome when the API does not respond", async () => {
+      mockClient.send.mockRejectedValue(
+        new Error("timeout of 10000ms exceeded", {
+          cause: { isAxiosError: true, code: "ECONNABORTED" },
+        })
+      );
+
+      const result = await sendEmail(mockEmailData);
+
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain(
+        "Unknown outcome for send email: timeout of 10000ms exceeded."
+      );
+    });
   });
 
   describe("cc/bcc-only sends (no 'to')", () => {
