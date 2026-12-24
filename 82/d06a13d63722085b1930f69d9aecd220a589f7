@@ -1,0 +1,25 @@
+README.md
+  s_01e1f5d7da4a33::t_d0253e00680868 29-31
+manifest.json
+  s_01e1f5d7da4a33::t_0478920761f2f4 607,614,621,628
+server.json
+  s_01e1f5d7da4a33::t_c72627ec1f4361 30,37
+smithery.yaml
+  s_01e1f5d7da4a33::t_bd6553e3eb823a 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "82d06a13d63722085b1930f69d9aecd220a589f7",
+  "prompts": {},
+  "sessions": {
+    "s_01e1f5d7da4a33": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dd2b6537-c278-47bc-b691-ce587c9e6500",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Volodymyr Pihol <volodymyr.pihol@railsware.com>"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+src/tools/contactSegments/__tests__/updateContactSegment.test.ts
+  s_54da69cf09edbc::t_65afcd9d1003a2 79-109
+src/tools/contactSegments/schemas/updateContactSegment.ts
+  s_54da69cf09edbc::t_4f27c9b4dfb650 1-2,25-26,29-42
+src/tools/contactSegments/updateContactSegment.ts
+  s_54da69cf09edbc::t_117e087c48f668 11,18,20-34,47-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ec7e19c9e16d4418bbe726cdd1424d2cbfd89c40",
+  "prompts": {},
+  "sessions": {
+    "s_54da69cf09edbc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73c6366e-815d-429e-a108-a3b90336d8b8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}
