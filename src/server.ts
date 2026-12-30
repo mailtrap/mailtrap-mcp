@@ -318,31 +318,34 @@ const tools = [
   {
     name: "send-email",
     description:
-      "Send an email to your recipient email address using Mailtrap Email API. You can send emails to multiple recipients at once.",
+      "Send an email to your recipient email address using Mailtrap Email API. You can send emails to multiple recipients at once. Not idempotent: a repeated call sends the email again.",
     inputSchema: sendEmailSchema,
     handler: sendEmail,
     annotations: {
       destructiveHint: false,
+      idempotentHint: false,
     },
   },
   {
     name: "batch-send-transactional-email",
     description:
-      "Send a batch of transactional emails in one Mailtrap API call. Shared fields go on `base`; per-recipient overrides go in `requests[]`. Each request must include `to`.",
+      "Send a batch of transactional emails in one Mailtrap API call. Shared fields go on `base`; per-recipient overrides go in `requests[]`. Each request must include `to`. Not idempotent: a repeated call sends the batch again.",
     inputSchema: batchSendTransactionalEmailSchema,
     handler: batchSendTransactionalEmail,
     annotations: {
       destructiveHint: false,
+      idempotentHint: false,
     },
   },
   {
     name: "batch-send-bulk-email",
     description:
-      "Send a batch of bulk emails (Mailtrap bulk-stream API) in one call. Shared fields go on `base`; per-recipient overrides go in `requests[]`. Each request must include at least one of `to`/`cc`/`bcc`.",
+      "Send a batch of bulk emails (Mailtrap bulk-stream API) in one call. Shared fields go on `base`; per-recipient overrides go in `requests[]`. Each request must include at least one of `to`/`cc`/`bcc`. Not idempotent: a repeated call sends the batch again.",
     inputSchema: batchSendBulkEmailSchema,
     handler: batchSendBulkEmail,
     annotations: {
       destructiveHint: false,
+      idempotentHint: false,
     },
   },
   {

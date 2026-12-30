@@ -330,6 +330,8 @@ Filters that mirror an API field keep their names: `sending_domain_id` on `list-
 
 Sends a transactional email through Mailtrap. Supports two mutually exclusive modes — **inline content** (`subject` + `text`/`html`) or **template-based** (`template_uuid`).
 
+Not idempotent: a repeated call sends again. If a call gets no response from Mailtrap (timeout or dropped connection), the tool reports an unknown outcome; check `list-email-logs` before retrying.
+
 **Parameters:**
 
 - `from` (optional): Sender as `{ email, name? }` (a bare email string is also accepted at runtime). If not provided, `DEFAULT_FROM_EMAIL` is used.
@@ -346,6 +348,8 @@ Sends a transactional email through Mailtrap. Supports two mutually exclusive mo
 ### batch-send-transactional-email
 
 Sends a batch of transactional emails in one Mailtrap API call (default sending stream). Shared fields go on `base`; per-recipient overrides go in `requests[]`. Each request must include at least one recipient via `to`, `cc`, or `bcc`. Same inline-vs-template mutual exclusion as `send-email` — checked after merging base with each request.
+
+Not idempotent: a repeated call sends again. If a call gets no response from Mailtrap (timeout or dropped connection), the tool reports an unknown outcome; check `list-email-logs` before retrying.
 
 **Parameters:**
 
@@ -365,6 +369,8 @@ Sends a batch of transactional emails in one Mailtrap API call (default sending 
 ### batch-send-bulk-email
 
 Sends a batch of bulk emails through Mailtrap's bulk-stream API. Same `base` + `requests[]` shape, validation, and inline-vs-template rules as `batch-send-transactional-email` — the only difference is that this tool routes the call through the bulk endpoint instead of the transactional one. See the parameters above.
+
+Not idempotent: a repeated call sends again. If a call gets no response from Mailtrap (timeout or dropped connection), the tool reports an unknown outcome; check `list-email-logs` before retrying.
 
 ### list-email-logs
 
