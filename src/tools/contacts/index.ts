@@ -1,3 +1,5 @@
+import listContactsSchema from "./schemas/listContacts";
+import listContacts from "./listContacts";
 import getContactSchema from "./schemas/getContact";
 import getContact from "./getContact";
 import createContactSchema from "./schemas/createContact";
@@ -10,6 +12,8 @@ import createContactEventSchema from "./schemas/createContactEvent";
 import createContactEvent from "./createContactEvent";
 
 export {
+  listContactsSchema,
+  listContacts,
   getContactSchema,
   getContact,
   createContactSchema,

@@ -291,6 +291,10 @@
       "description": "Permanently delete a webhook."
     },
     {
+      "name": "list-contacts",
+      "description": "List the account's contacts, filtered by list, segment, status, or email."
+    },
+    {
       "name": "get-contact",
       "description": "Get a contact by ID or email address, with list memberships and custom fields."
     },
@@ -329,6 +333,26 @@
     {
       "name": "delete-contact-list",
       "description": "Permanently delete a contact list."
+    },
+    {
+      "name": "list-contact-segments",
+      "description": "List the account's contact segments, with pagination."
+    },
+    {
+      "name": "get-contact-segment",
+      "description": "Get a contact segment with its conditions and contact counts."
+    },
+    {
+      "name": "create-contact-segment",
+      "description": "Create a contact segment from a name and conditions."
+    },
+    {
+      "name": "update-contact-segment",
+      "description": "Update a contact segment's name or conditions."
+    },
+    {
+      "name": "delete-contact-segment",
+      "description": "Permanently delete a contact segment."
     },
     {
       "name": "list-contact-fields",
